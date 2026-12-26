@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { ThemeToggle } from "./theme-toggle";
 
 const links = [
   { href: "/#chapters", label: "الفصول" },
@@ -17,7 +18,7 @@ export function SiteHeader() {
       <div className="container-page flex h-[70px] items-center justify-between gap-6">
         <Link href="/" className="flex items-baseline gap-2" onClick={() => setOpen(false)}>
           <span className="font-display text-[27px] leading-none text-green">سطر</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+          <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-gold" />
         </Link>
 
         <nav className="hidden items-center gap-8 text-[15px] text-ink-soft md:flex">
@@ -28,9 +29,12 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <Link href="/chapter/1/lesson/1-1" className="btn btn-primary hidden px-5 py-2.5 text-[14px] md:inline-flex">
-          ابدأ الدرس ١-١
-        </Link>
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
+          <Link href="/chapter/1/lesson/1-1" className="btn btn-primary hidden px-5 py-2.5 text-[14px] md:inline-flex">
+            ابدأ الدرس ١-١
+          </Link>
+        </div>
 
         <button
           type="button"
