@@ -9,7 +9,11 @@ export type Block =
   | { kind: "table"; head: string[]; rows: string[][] }
   | { kind: "callout"; title: string; text: string }
   | { kind: "concept"; title: string; en?: string; definition: string; body: string[] }
-  | { kind: "book"; title: string; note?: string; text?: string; items?: BookItem[]; answer?: string[] };
+  | { kind: "book"; title: string; note?: string; text?: string; items?: BookItem[]; answer?: string[] }
+  | { kind: "check"; prompt: string; options: string[]; correct: number; reason: string }
+  | { kind: "caution"; title: string; text: string }
+  | { kind: "steps"; title: string; intro?: string; steps: string[]; result: string }
+  | { kind: "figure"; name: string };
 
 export type Section = {
   id: string;
