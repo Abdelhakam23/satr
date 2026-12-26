@@ -45,7 +45,7 @@ export const chapters: Chapter[] = [
         title: "الذكاء الاصطناعي في الحياة اليومية والصناعة",
         summary: "أمثلة من الحياة والصناعة، وحدود الدقة، وشروط الاستخدام المناسب.",
         minutes: 20,
-        ready: false,
+        ready: true,
       },
       {
         slug: "1-4",
