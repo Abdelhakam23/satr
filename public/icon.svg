@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="سطر">
+  <rect width="512" height="512" rx="116" fill="#0d3a2c" />
+  <rect x="118" y="150" width="276" height="42" rx="21" fill="#f7f2e6" />
+  <rect x="196" y="235" width="198" height="42" rx="21" fill="#dcb47a" />
+  <rect x="150" y="320" width="244" height="42" rx="21" fill="#f7f2e6" opacity="0.72" />
+</svg>
