@@ -39,7 +39,7 @@ export function ExamRunner({ exam, lessonHref }: ExamRunnerProps) {
         <div className="rounded-[26px] border border-line bg-green p-7 text-paper md:p-8">
           <p className="text-[13px] text-paper/70">الدرجة الموضوعية</p>
           <p className="mt-2 font-display text-[46px] leading-none">
-            {score.correct} / {score.total}
+            {score.correct} من {score.total}
           </p>
           <p className="mt-3 max-w-[52ch] text-[15px] leading-[1.9] text-paper/80">
             الأسئلة المقالية بتظهرلك تحت بإجابتها النموذجية عشان تقارنها بإجابتك. قارن النقط اللي
