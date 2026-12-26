@@ -92,7 +92,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ chapte
                   <p className="mt-2 text-[15px] leading-[1.9] text-ink-soft">{lesson.summary}</p>
                   <p className="mt-3 text-[13px] text-ink-soft">{lesson.minutes} دقيقة قراية</p>
                 </div>
-                <span className="mt-1 hidden shrink-0 rounded-full bg-[#e8f0e9] px-3.5 py-1.5 text-[12.5px] font-medium text-green sm:block">
+                <span className="mt-1 hidden shrink-0 state-ok rounded-full px-3.5 py-1.5 text-[12.5px] font-medium sm:block">
                   ابدأ الدرس
                 </span>
               </Link>
@@ -114,7 +114,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ chapte
           )}
         </div>
 
-        <div className="mt-12 overflow-hidden rounded-[30px] bg-green px-7 py-8 text-paper md:px-10 md:py-10">
+        <div className="mt-12 overflow-hidden panel rounded-[30px] px-7 py-8 md:px-10 md:py-10">
           <div className="flex flex-wrap items-center justify-between gap-8">
             <div className="max-w-[56ch]">
               <p className="text-[13px] text-paper/60">امتحان</p>
@@ -129,7 +129,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ chapte
             </div>
             <Link
               href={`/chapter/${chapter.slug}/exam`}
-              className="btn bg-paper px-7 py-3.5 text-[15px] text-green hover:bg-white"
+              className="btn btn-on-panel px-7 py-3.5 text-[15px]"
             >
               ابدأ الامتحان
             </Link>
