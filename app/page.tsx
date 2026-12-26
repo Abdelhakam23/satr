@@ -33,7 +33,7 @@ export default function HomePage() {
         <div className="container-page relative grid items-center gap-14 py-16 md:py-24 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
           <div>
             <p className="eyebrow flex items-center gap-2.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-gold" />
               الصف الثاني بكالوريا · الترم الأول
             </p>
 
@@ -47,7 +47,7 @@ export default function HomePage() {
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link href="/chapter/1/lesson/1-1" className="btn btn-primary px-7 py-3.5 text-[15px]">
+              <Link href="/chapter/1/lesson/1-1" className="btn btn-primary sheen px-7 py-3.5 text-[15px]">
                 ابدأ الدرس ١-١
               </Link>
               <Link href="/chapter/1" className="btn btn-ghost px-7 py-3.5 text-[15px]">
@@ -71,9 +71,9 @@ export default function HomePage() {
             </dl>
           </div>
 
-          <div className="relative">
+          <div className="float-slow relative">
             <div className="absolute -inset-4 rounded-[36px] border border-line/70" aria-hidden />
-            <div className="relative overflow-hidden rounded-[30px] bg-green p-7 text-paper md:p-8">
+            <div className="relative overflow-hidden panel rounded-[30px] p-7 md:p-8">
               <span className="pointer-events-none absolute -left-4 -top-10 select-none font-display text-[190px] leading-none text-paper/[0.06]">
                 ١
               </span>
@@ -151,7 +151,7 @@ export default function HomePage() {
                       <span className="font-display text-[40px] leading-none text-gold/80">
                         {chapter.number}
                       </span>
-                      <span className="rounded-full bg-[#e8f0e9] px-3 py-1 text-[12px] font-medium text-green">
+                      <span className="state-ok rounded-full px-3 py-1 text-[12px] font-medium">
                         متاح
                       </span>
                     </div>
