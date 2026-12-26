@@ -17,8 +17,12 @@ const steps = [
   },
 ];
 
+const arabicNumber = (value: number) =>
+  String(value).replace(/\d/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)]);
+
 export default function HomePage() {
   const first = chapters[0];
+  const readyInFirst = first.lessons.filter((lesson) => lesson.ready).length;
 
   return (
     <>
@@ -118,7 +122,7 @@ export default function HomePage() {
 
               <div className="mt-6 flex items-center justify-between border-t border-paper/15 pt-4 text-[12.5px] text-paper/55">
                 <span>الجزء الأول</span>
-                <span>الدرس ١-١ جاهز</span>
+                <span>{arabicNumber(readyInFirst)} دروس جاهزة</span>
               </div>
             </div>
           </div>
