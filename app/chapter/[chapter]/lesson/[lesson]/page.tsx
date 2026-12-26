@@ -160,11 +160,11 @@ export default async function LessonPage({
           </section>
 
           <section className="overflow-hidden panel rounded-[30px] px-7 py-8 md:px-9 md:py-9">
-            <p className="text-[13px] text-paper/60">اختبار الدرس</p>
-            <h2 className="mt-2 font-display text-[26px] text-paper">
+            <p className="text-[13px] text-panel-ink/60">اختبار الدرس</p>
+            <h2 className="mt-2 font-display text-[26px] text-panel-ink">
               {lesson.quiz.length} أسئلة، وتصحيح في ثانية
             </h2>
-            <p className="mt-2.5 max-w-[52ch] text-[15px] leading-[1.95] text-paper/75">
+            <p className="mt-2.5 max-w-[52ch] text-[15px] leading-[1.95] text-panel-ink/75">
               أسئلة اختيار من متعدد وصح أو خطأ من أسئلة الكتاب. في آخر الاختبار بتشوف نتيجتك وكل سؤال
               غلطت فيه وإجابته الصح.
             </p>
@@ -177,7 +177,7 @@ export default async function LessonPage({
               </Link>
               <Link
                 href={`/chapter/${chapterSlug}/exam`}
-                className="btn border border-paper/30 px-7 py-3.5 text-[15px] text-paper hover:bg-paper/10"
+                className="btn border border-panel-ink/30 px-7 py-3.5 text-[15px] text-panel-ink hover:bg-panel-ink/10"
               >
                 امتحان الفصل
               </Link>
@@ -217,7 +217,7 @@ export default async function LessonPage({
                   href={`/chapter/${chapterSlug}/lesson/${next.slug}`}
                   className="group flex flex-col rounded-[24px] panel px-6 py-5 transition-all duration-300 hover:-translate-y-0.5"
                 >
-                  <span className="flex items-center justify-between text-[12.5px] text-paper/60">
+                  <span className="flex items-center justify-between text-[12.5px] text-panel-ink/60">
                     الدرس اللي بعده
                     <span className="transition-transform group-hover:-translate-x-1">←</span>
                   </span>
@@ -238,7 +238,7 @@ export default async function LessonPage({
                   href={`/chapter/${chapterSlug}/exam`}
                   className="group flex flex-col rounded-[24px] panel px-6 py-5 transition-all duration-300 hover:-translate-y-0.5"
                 >
-                  <span className="flex items-center justify-between text-[12.5px] text-paper/60">
+                  <span className="flex items-center justify-between text-[12.5px] text-panel-ink/60">
                     آخر درس في الفصل
                     <span className="transition-transform group-hover:-translate-x-1">←</span>
                   </span>
@@ -275,9 +275,9 @@ export default async function LessonPage({
           </nav>
 
           <div className="mt-4 panel rounded-[24px] p-5">
-            <p className="text-[12px] text-paper/60">اختبر نفسك</p>
+            <p className="text-[12px] text-panel-ink/60">اختبر نفسك</p>
             <p className="mt-2 font-display text-[19px] leading-snug">{lesson.quiz.length} أسئلة</p>
-            <p className="mt-1.5 text-[13px] leading-[1.8] text-paper/70">
+            <p className="mt-1.5 text-[13px] leading-[1.8] text-panel-ink/70">
               نتيجة فورية، وإجابة كل سؤال غلطت فيه.
             </p>
             <Link
