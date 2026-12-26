@@ -8,7 +8,7 @@ import { Reveal } from "@/components/reveal";
 import { LessonIndex } from "@/components/lesson-index";
 
 export function generateStaticParams() {
-  return Object.keys(lessons).map((lesson) => ({ chapter: "1", lesson }));
+  return Object.keys(lessons).map((lesson) => ({ chapter: lesson.split("-")[0], lesson }));
 }
 
 export async function generateMetadata({
