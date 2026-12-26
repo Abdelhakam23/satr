@@ -37,7 +37,7 @@ export default async function ExamPage({ params }: { params: Promise<{ chapter: 
               {questions.length} أسئلة
             </span>
             <span className="rounded-full border border-line bg-card px-3.5 py-1.5 text-ink-soft">
-              على الدرس ١-١
+              الفصل الأول كله
             </span>
           </div>
         </div>
