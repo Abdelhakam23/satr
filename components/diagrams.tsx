@@ -211,13 +211,39 @@ function Hallucination() {
   );
 }
 
+function Label({
+  x,
+  y,
+  lines,
+  fill,
+  size = 14,
+  anchor = "middle",
+}: {
+  x: number;
+  y: number;
+  lines: string[];
+  fill: string;
+  size?: number;
+  anchor?: "start" | "middle" | "end";
+}) {
+  return (
+    <text className="dg-el dg-label" x={x} y={y} textAnchor={anchor} fill={fill} fontSize={size}>
+      {lines.map((line, index) => (
+        <tspan key={index} x={x} dy={index === 0 ? 0 : size + 5}>
+          {line}
+        </tspan>
+      ))}
+    </text>
+  );
+}
+
 function Timeline() {
   const eras = [
-    { x: 560, n: "١", label: "حواسيب إلكترونية" },
-    { x: 440, n: "٢", label: "حواسيب شخصية" },
-    { x: 320, n: "٣", label: "إنترنت وويب" },
-    { x: 200, n: "٤", label: "هواتف ذكية" },
-    { x: 80, n: "٥", label: "حوسبة سحابية" },
+    { x: 560, n: "١", lines: ["حواسيب", "إلكترونية"] },
+    { x: 440, n: "٢", lines: ["حواسيب", "شخصية"] },
+    { x: 320, n: "٣", lines: ["إنترنت", "وويب"] },
+    { x: 200, n: "٤", lines: ["هواتف", "ذكية"] },
+    { x: 80, n: "٥", lines: ["حوسبة", "سحابية"] },
   ];
   return (
     <svg viewBox="0 0 640 300" role="img" aria-label="خمس مراحل في تطور تكنولوجيا المعلومات">
@@ -227,7 +253,7 @@ function Timeline() {
         <g key={era.x} className="dg-el">
           <circle cx={era.x} cy="170" r="9" fill="var(--color-card)" stroke={i === 4 ? gold : green} strokeWidth="1.8" />
           <text className="dg-label" x={era.x} y="146" textAnchor="middle" fill={gold} fontSize="13">{era.n}</text>
-          <text className="dg-label" x={era.x} y="205" textAnchor="middle" fill={soft} fontSize="14">{era.label}</text>
+          <Label x={era.x} y={200} lines={era.lines} fill={soft} />
         </g>
       ))}
     </svg>
@@ -245,7 +271,7 @@ function Moore() {
       <circle className="dg-el" cx="566" cy="70" r="4" fill={green} />
       <text className="dg-el dg-label" x="74" y="30" textAnchor="start" fill={soft} fontSize="14">عدد الترانزستورات</text>
       <text className="dg-el dg-label" x="590" y="278" textAnchor="end" fill={soft} fontSize="14">الوقت</text>
-      <text className="dg-el dg-label" x="600" y="96" textAnchor="end" fill={gold} fontSize="14">كل سنتين: الضعف</text>
+      <text className="dg-el dg-label" x="600" y="206" textAnchor="end" fill={gold} fontSize="14">كل سنتين: الضعف</text>
     </svg>
   );
 }
@@ -289,10 +315,10 @@ function Transforms() {
 
 function Emerging() {
   const items = [
-    { x: 110, label: "القيادة الذاتية" },
-    { x: 240, label: "الواقع المعزز" },
-    { x: 370, label: "الواقع الافتراضي" },
-    { x: 500, label: "الحوسبة الكمومية" },
+    { x: 110, lines: ["القيادة", "الذاتية"] },
+    { x: 240, lines: ["الواقع", "المعزز"] },
+    { x: 370, lines: ["الواقع", "الافتراضي"] },
+    { x: 500, lines: ["الحوسبة", "الكمومية"] },
   ];
   return (
     <svg viewBox="0 0 640 300" role="img" aria-label="أربع تقنيات ناشئة">
@@ -302,7 +328,7 @@ function Emerging() {
         <g key={it.x} className="dg-el">
           <line x1={it.x} y1="210" x2={it.x} y2="160" stroke={i === 3 ? gold : green} strokeWidth="1.4" />
           <circle cx={it.x} cy="152" r="9" fill="var(--color-card)" stroke={i === 3 ? gold : green} strokeWidth="1.8" />
-          <text className="dg-label" x={it.x} y="126" textAnchor="middle" fill={soft} fontSize="14">{it.label}</text>
+          <Label x={it.x} y={116} lines={it.lines} fill={soft} />
         </g>
       ))}
     </svg>
