@@ -35,6 +35,11 @@ export default async function LessonPage({
     { id: "exercises", title: "تمارين الدرس" },
   ];
 
+  const siblings = chapter?.lessons ?? [];
+  const position = siblings.findIndex((item) => item.slug === lessonSlug);
+  const prev = position > 0 ? siblings[position - 1] : null;
+  const next = position >= 0 && position < siblings.length - 1 ? siblings[position + 1] : null;
+
   return (
     <>
       <section className="relative overflow-hidden border-b border-line">
@@ -179,10 +184,86 @@ export default async function LessonPage({
             </div>
           </section>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-[14.5px] text-ink-soft">
-            <span>الدرس اللي بعده: كيف يعمل الذكاء الاصطناعي</span>
-            <span className="rounded-full border border-line px-3.5 py-1.5 text-[12.5px]">قريبًا</span>
-          </div>
+          <nav className="border-t border-line pt-8" aria-label="التنقل بين الدروس">
+            <div className="grid gap-4 sm:grid-cols-2">
+              {prev ? (
+                <Link
+                  href={`/chapter/${chapterSlug}/lesson/${prev.slug}`}
+                  className="group flex flex-col rounded-[24px] border border-line bg-card px-6 py-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-green/30"
+                >
+                  <span className="flex items-center gap-2 text-[12.5px] text-gold">
+                    <span className="transition-transform group-hover:translate-x-1">→</span>
+                    الدرس السابق
+                  </span>
+                  <span className="mt-2 text-[16.5px] leading-snug">
+                    {prev.number} · {prev.title}
+                  </span>
+                </Link>
+              ) : (
+                <Link
+                  href={`/chapter/${chapterSlug}`}
+                  className="group flex flex-col rounded-[24px] border border-line bg-card px-6 py-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-green/30"
+                >
+                  <span className="flex items-center gap-2 text-[12.5px] text-gold">
+                    <span className="transition-transform group-hover:translate-x-1">→</span>
+                    بداية الفصل
+                  </span>
+                  <span className="mt-2 text-[16.5px] leading-snug">كل دروس الفصل {chapter?.number}</span>
+                </Link>
+              )}
+
+              {next && lessons[next.slug] ? (
+                <Link
+                  href={`/chapter/${chapterSlug}/lesson/${next.slug}`}
+                  className="group flex flex-col rounded-[24px] panel px-6 py-5 transition-all duration-300 hover:-translate-y-0.5"
+                >
+                  <span className="flex items-center justify-between text-[12.5px] text-paper/60">
+                    الدرس اللي بعده
+                    <span className="transition-transform group-hover:-translate-x-1">←</span>
+                  </span>
+                  <span className="mt-2 text-[16.5px] leading-snug">
+                    {next.number} · {next.title}
+                  </span>
+                </Link>
+              ) : next ? (
+                <div className="flex flex-col rounded-[24px] border border-line/80 bg-paper-2/40 px-6 py-5">
+                  <span className="text-[12.5px] text-ink-soft">الدرس اللي بعده</span>
+                  <span className="mt-2 text-[16.5px] leading-snug text-ink/80">
+                    {next.number} · {next.title}
+                  </span>
+                  <span className="mt-2 text-[12.5px] text-ink-soft">قريبًا</span>
+                </div>
+              ) : (
+                <Link
+                  href={`/chapter/${chapterSlug}/exam`}
+                  className="group flex flex-col rounded-[24px] panel px-6 py-5 transition-all duration-300 hover:-translate-y-0.5"
+                >
+                  <span className="flex items-center justify-between text-[12.5px] text-paper/60">
+                    آخر درس في الفصل
+                    <span className="transition-transform group-hover:-translate-x-1">←</span>
+                  </span>
+                  <span className="mt-2 text-[16.5px] leading-snug">امتحان الفصل {chapter?.number}</span>
+                </Link>
+              )}
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-[13.5px] text-ink-soft">
+              <Link
+                href={`/chapter/${chapterSlug}`}
+                className="transition hover:text-green"
+              >
+                رجوع لدروس الفصل {chapter?.number}
+              </Link>
+              <span className="text-line">/</span>
+              <Link href={`/chapter/${chapterSlug}/lesson/${lesson.slug}/quiz`} className="transition hover:text-green">
+                اختبار الدرس
+              </Link>
+              <span className="text-line">/</span>
+              <Link href={`/chapter/${chapterSlug}/exam`} className="transition hover:text-green">
+                امتحان الفصل
+              </Link>
+            </div>
+          </nav>
         </article>
 
         <aside className="sticky top-24 hidden lg:block">
