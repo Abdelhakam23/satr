@@ -78,10 +78,10 @@ export default function HomePage() {
           <div className="float-slow relative">
             <div className="absolute -inset-4 rounded-[36px] border border-line/70" aria-hidden />
             <div className="relative overflow-hidden panel rounded-[30px] p-7 md:p-8">
-              <span className="pointer-events-none absolute -left-4 -top-10 select-none font-display text-[190px] leading-none text-paper/[0.06]">
+              <span className="pointer-events-none absolute -left-4 -top-10 select-none font-display text-[190px] leading-none text-panel-ink/[0.06]">
                 ١
               </span>
-              <div className="relative flex items-center justify-between text-[12.5px] text-paper/60">
+              <div className="relative flex items-center justify-between text-[12.5px] text-panel-ink/60">
                 <span>الفصل الأول</span>
                 <span>٤ دروس</span>
               </div>
@@ -94,13 +94,13 @@ export default function HomePage() {
                     <li key={lesson.slug}>
                       <Link
                         href={`/chapter/1/lesson/${lesson.slug}`}
-                        className="group flex items-start gap-3 rounded-2xl px-3 py-3 transition-colors hover:bg-paper/10"
+                        className="group flex items-start gap-3 rounded-2xl px-3 py-3 transition-colors hover:bg-panel-ink/10"
                       >
                         <span className="mt-0.5 font-display text-[14px] text-gold">{lesson.number}</span>
-                        <span className="flex-1 text-[14.5px] leading-[1.7] text-paper/90">
+                        <span className="flex-1 text-[14.5px] leading-[1.7] text-panel-ink/90">
                           {lesson.title}
                         </span>
-                        <span className="mt-0.5 text-[15px] text-paper/50 transition-transform group-hover:-translate-x-1">
+                        <span className="mt-0.5 text-[15px] text-panel-ink/50 transition-transform group-hover:-translate-x-1">
                           ←
                         </span>
                       </Link>
@@ -108,11 +108,11 @@ export default function HomePage() {
                   ) : (
                     <li
                       key={lesson.slug}
-                      className="flex items-start gap-3 rounded-2xl px-3 py-3 text-paper/45"
+                      className="flex items-start gap-3 rounded-2xl px-3 py-3 text-panel-ink/45"
                     >
                       <span className="mt-0.5 font-display text-[14px]">{lesson.number}</span>
                       <span className="flex-1 text-[14.5px] leading-[1.7]">{lesson.title}</span>
-                      <span className="mt-0.5 shrink-0 rounded-full border border-paper/15 px-2 py-0.5 text-[10.5px] text-paper/40">
+                      <span className="mt-0.5 shrink-0 rounded-full border border-panel-ink/15 px-2 py-0.5 text-[10.5px] text-panel-ink/40">
                         قريبًا
                       </span>
                     </li>
@@ -120,7 +120,7 @@ export default function HomePage() {
                 )}
               </ul>
 
-              <div className="mt-6 flex items-center justify-between border-t border-paper/15 pt-4 text-[12.5px] text-paper/55">
+              <div className="mt-6 flex items-center justify-between border-t border-panel-ink/15 pt-4 text-[12.5px] text-panel-ink/55">
                 <span>الجزء الأول</span>
                 <span>{arabicNumber(readyInFirst)} دروس جاهزة</span>
               </div>
