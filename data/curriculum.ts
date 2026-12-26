@@ -53,7 +53,7 @@ export const chapters: Chapter[] = [
         title: "القضايا الأخلاقية للذكاء الاصطناعي",
         summary: "التحيز، والشفافية، وحماية الخصوصية، والمساءلة.",
         minutes: 18,
-        ready: false,
+        ready: true,
       },
     ],
   },
