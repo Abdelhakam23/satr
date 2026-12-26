@@ -1,4 +1,7 @@
 import type { Block } from "@/data/types";
+import { InlineCheck } from "./inline-check";
+import { Steps } from "./steps";
+import { Diagram } from "./diagrams";
 
 const letters = ["أ", "ب", "جـ", "د", "هـ", "و"];
 
@@ -155,6 +158,45 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
 
         if (block.kind === "concept") {
           return <ConceptBlock key={index} block={block} />;
+        }
+
+        if (block.kind === "check") {
+          return (
+            <InlineCheck
+              key={index}
+              prompt={block.prompt}
+              options={block.options}
+              correct={block.correct}
+              reason={block.reason}
+            />
+          );
+        }
+
+        if (block.kind === "caution") {
+          return (
+            <aside
+              key={index}
+              className="rounded-[20px] border border-gold/30 bg-gold/[0.07] px-5 py-4"
+            >
+              <p className="flex items-center gap-2 text-[12.5px] font-medium text-gold">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
+                  <path d="M12 8.4v5" />
+                  <circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none" />
+                  <path d="M12 3.6 21 20H3z" />
+                </svg>
+                {block.title}
+              </p>
+              <p className="mt-2 text-[15.5px] leading-[1.95] text-ink">{block.text}</p>
+            </aside>
+          );
+        }
+
+        if (block.kind === "figure") {
+          return <Diagram key={index} name={block.name} />;
+        }
+
+        if (block.kind === "steps") {
+          return <Steps key={index} title={block.title} intro={block.intro} steps={block.steps} result={block.result} />;
         }
 
         return <BookBlock key={index} block={block} />;
