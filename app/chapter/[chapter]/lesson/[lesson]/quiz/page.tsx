@@ -26,6 +26,12 @@ export default async function QuizPage({
   const { chapter: chapterSlug, lesson: lessonSlug } = await params;
   const chapter = getChapter(chapterSlug);
   const lesson = lessons[lessonSlug];
+  const siblings = chapter?.lessons ?? [];
+  const position = siblings.findIndex((item) => item.slug === lessonSlug);
+  const next = position >= 0 && position < siblings.length - 1 ? siblings[position + 1] : null;
+  const nextHref = next && lessons[next.slug]
+    ? `/chapter/${chapterSlug}/lesson/${next.slug}`
+    : `/chapter/${chapterSlug}/exam`;
 
   return (
     <>
@@ -57,13 +63,29 @@ export default async function QuizPage({
       <div className="container-page max-w-[760px] py-12">
         <QuizRunner questions={lesson.quiz} lessonHref={`/chapter/${chapterSlug}/lesson/${lessonSlug}`} />
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-line bg-card px-6 py-5 text-[14px] text-ink-soft">
-          <p>الأسئلة من تمارين كتاب الوزارة على الدرس {lesson.number}.</p>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
           <Link
-            href={`/chapter/${chapterSlug}/exam`}
-            className="text-[14px] font-medium text-green transition hover:text-green-2"
+            href={`/chapter/${chapterSlug}/lesson/${lessonSlug}`}
+            className="group flex flex-col rounded-[24px] border border-line bg-card px-6 py-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-green/30"
           >
-            امتحان الفصل ←
+            <span className="flex items-center gap-2 text-[12.5px] text-gold">
+              <span className="transition-transform group-hover:translate-x-1">→</span>
+              رجوع للدرس
+            </span>
+            <span className="mt-2 text-[16px] leading-snug">{lesson.number} · {lesson.title}</span>
+          </Link>
+
+          <Link
+            href={nextHref}
+            className="group flex flex-col rounded-[24px] panel px-6 py-5 transition-all duration-300 hover:-translate-y-0.5"
+          >
+            <span className="flex items-center justify-between text-[12.5px] text-paper/60">
+              {next && lessons[next.slug] ? "الدرس اللي بعده" : "بعد الاختبار"}
+              <span className="transition-transform group-hover:-translate-x-1">←</span>
+            </span>
+            <span className="mt-2 text-[16px] leading-snug">
+              {next && lessons[next.slug] ? `${next.number} · ${next.title}` : `امتحان الفصل ${chapter?.number}`}
+            </span>
           </Link>
         </div>
       </div>
