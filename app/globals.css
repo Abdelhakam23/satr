@@ -61,10 +61,39 @@
   --color-green-2: #17553f;
   --color-gold: #a67c3d;
   --color-terra: #a4502c;
+  --color-panel: #0d3a2c;
+  --color-panel-2: #17553f;
+  --color-panel-ink: #f7f2e6;
+  --color-ok: #0f5c42;
+  --color-ok-soft: #e8f0e9;
+  --color-bad: #a4502c;
+  --color-bad-soft: #f8e7e1;
 
   --font-sans: "Thmanyah Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Thmanyah Display", "Thmanyah Sans", serif;
   --font-text: "Thmanyah Text", "Thmanyah Display", serif;
+}
+
+.dark {
+  --color-paper: #0e1613;
+  --color-paper-2: #142019;
+  --color-card: #17231d;
+  --color-ink: #f1eee3;
+  --color-ink-soft: #b7c1b7;
+  --color-line: #27362d;
+  --color-line-soft: #1f2c24;
+  --color-green: #9ed3b6;
+  --color-green-2: #bde3cb;
+  --color-gold: #dcb47a;
+  --color-terra: #e69470;
+  --color-panel: #12352a;
+  --color-panel-2: #174434;
+  --color-panel-ink: #f1eee3;
+  --color-ok: #9ed3b6;
+  --color-ok-soft: #163024;
+  --color-bad: #e69470;
+  --color-bad-soft: #33201a;
+  color-scheme: dark;
 }
 
 @layer base {
@@ -140,7 +169,20 @@
 
 .btn-primary {
   background: var(--color-green);
-  color: #f7f2e6;
+  color: var(--color-paper);
+}
+
+.dark .btn-primary {
+  color: var(--color-paper);
+}
+
+.btn-on-panel {
+  background: var(--color-panel-ink);
+  color: var(--color-panel);
+}
+
+.btn-on-panel:hover {
+  background: #ffffff;
 }
 
 .btn-primary:hover {
@@ -154,7 +196,27 @@
 
 .btn-ghost:hover {
   background: var(--color-card);
-  border-color: #cbbfa6;
+  border-color: var(--color-ink-soft);
+}
+
+.panel {
+  background-color: var(--color-panel);
+  color: var(--color-panel-ink);
+}
+
+.panel-soft {
+  background-color: var(--color-panel-2);
+  color: var(--color-panel-ink);
+}
+
+.state-ok {
+  background-color: var(--color-ok-soft);
+  color: var(--color-ok);
+}
+
+.state-bad {
+  background-color: var(--color-bad-soft);
+  color: var(--color-bad);
 }
 
 .paper-grid {
@@ -174,6 +236,62 @@
   }
   to {
     transform: translate3d(5%, -4%, 0) scale(1.12);
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 3.6s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: sheen 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sheen {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  85%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
   }
 }
 
@@ -199,7 +317,7 @@
 .lesson-body p {
   font-size: 17.5px;
   line-height: 2;
-  color: #1a2c24;
+  color: var(--color-ink-soft);
 }
 
 .lesson-body p + p {
@@ -216,7 +334,7 @@
   line-height: 1.95;
   padding-inline-start: 22px;
   position: relative;
-  color: #1a2c24;
+  color: var(--color-ink-soft);
 }
 
 .lesson-body li::before {
@@ -272,7 +390,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .glow,
-  .reveal.is-in {
+  .reveal.is-in,
+  .pulse-dot,
+  .float-slow,
+  .sheen::after {
     animation: none;
   }
 
