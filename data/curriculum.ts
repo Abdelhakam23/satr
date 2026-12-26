@@ -37,7 +37,7 @@ export const chapters: Chapter[] = [
         title: "كيف يعمل الذكاء الاصطناعي",
         summary: "الذكاء الاصطناعي والتعلم الآلي والتعلم العميق والذكاء التوليدي، وخطر الهلوسة.",
         minutes: 20,
-        ready: false,
+        ready: true,
       },
       {
         slug: "1-3",
