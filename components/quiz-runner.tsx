@@ -81,7 +81,7 @@ export function QuizRunner({ questions, lessonHref }: QuizRunnerProps) {
                 <div className="flex items-start gap-3">
                   <span
                     className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] ${
-                      correct ? "bg-[#e8f0e9] text-green" : "bg-[#f8e7e1] text-terra"
+                      correct ? "state-ok" : "state-bad"
                     }`}
                   >
                     {correct ? "✓" : "×"}
