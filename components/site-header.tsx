@@ -8,6 +8,7 @@ const links = [
   { href: "/#chapters", label: "الفصول" },
   { href: "/#how", label: "طريقة الشرح" },
   { href: "/chapter/1", label: "الفصل الأول" },
+  { href: "/chapter/2", label: "الفصل الثاني" },
 ];
 
 export function SiteHeader() {
