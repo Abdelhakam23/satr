@@ -411,8 +411,93 @@
   border-bottom: 0;
 }
 
+@keyframes dg-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dg-draw {
+  from {
+    stroke-dashoffset: 260;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.dg svg {
+  direction: ltr;
+}
+
+.dg {
+  --dg-neutral: color-mix(in srgb, var(--color-ink-soft) 45%, transparent);
+}
+
+.dark .dg svg {
+  direction: ltr;
+}
+
+.dg {
+  --dg-neutral: color-mix(in srgb, var(--color-ink-soft) 38%, transparent);
+}
+
+.dg-go .dg-el {
+  animation: dg-in 0.7s ease both;
+}
+
+.dg-go .dg-draw {
+  stroke-dasharray: 260;
+  animation: dg-draw 1.1s ease both;
+}
+
+.dg-go .dg-el:nth-child(1) { animation-delay: 0.05s; }
+.dg-go .dg-el:nth-child(2) { animation-delay: 0.15s; }
+.dg-go .dg-el:nth-child(3) { animation-delay: 0.25s; }
+.dg-go .dg-el:nth-child(4) { animation-delay: 0.35s; }
+.dg-go .dg-el:nth-child(5) { animation-delay: 0.45s; }
+.dg-go .dg-el:nth-child(6) { animation-delay: 0.55s; }
+.dg-go .dg-el:nth-child(7) { animation-delay: 0.65s; }
+.dg-go .dg-el:nth-child(n + 8) { animation-delay: 0.75s; }
+
+@media (max-width: 640px) {
+  .dg svg text {
+    font-size: 20px;
+  }
+}
+
+.dg .dg-label {
+  font-family: var(--font-sans);
+  letter-spacing: 0.01em;
+}
+
+@keyframes step-flash {
+  0% {
+    background-color: color-mix(in srgb, var(--color-gold) 16%, transparent);
+    border-color: color-mix(in srgb, var(--color-gold) 45%, transparent);
+  }
+  100% {
+    background-color: transparent;
+    border-color: var(--color-line);
+  }
+}
+
+.step-new {
+  animation: step-flash 1.4s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glow,
+  .dg-go .dg-el,
+  .dg-go .dg-draw,
+  .step-new,
   .reveal.is-in,
   .pulse-dot,
   .float-slow,
