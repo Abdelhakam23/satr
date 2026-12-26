@@ -117,13 +117,13 @@ export default async function ChapterPage({ params }: { params: Promise<{ chapte
         <div className="mt-12 overflow-hidden panel rounded-[30px] px-7 py-8 md:px-10 md:py-10">
           <div className="flex flex-wrap items-center justify-between gap-8">
             <div className="max-w-[56ch]">
-              <p className="text-[13px] text-paper/60">امتحان</p>
+              <p className="text-[13px] text-panel-ink/60">امتحان</p>
               <h3 className="mt-2 font-display text-[27px]">امتحان الفصل الأول</h3>
-              <p className="mt-2.5 text-[15px] leading-[1.95] text-paper/75">
+              <p className="mt-2.5 text-[15px] leading-[1.95] text-panel-ink/75">
                 أسئلة الكتاب مجمعة على شكل امتحان: اختيار من متعدد، وصح أو خطأ، وأكمل، وسؤال تحليلي،
                 وحالة. الأسئلة الموضوعية بتتصحح فورًا.
               </p>
-              <p className="mt-2 text-[13px] text-paper/50">
+              <p className="mt-2 text-[13px] text-panel-ink/50">
                 الأسئلة على الفصل كله، بنفس أنماط أسئلة الكتاب.
               </p>
             </div>
