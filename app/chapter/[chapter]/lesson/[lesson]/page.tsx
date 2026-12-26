@@ -154,7 +154,7 @@ export default async function LessonPage({
             </div>
           </section>
 
-          <section className="overflow-hidden rounded-[30px] bg-green px-7 py-8 text-paper md:px-9 md:py-9">
+          <section className="overflow-hidden panel rounded-[30px] px-7 py-8 md:px-9 md:py-9">
             <p className="text-[13px] text-paper/60">اختبار الدرس</p>
             <h2 className="mt-2 font-display text-[26px] text-paper">
               {lesson.quiz.length} أسئلة، وتصحيح في ثانية
@@ -166,7 +166,7 @@ export default async function LessonPage({
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href={`/chapter/${chapterSlug}/lesson/${lesson.slug}/quiz`}
-                className="btn bg-paper px-7 py-3.5 text-[15px] text-green hover:bg-white"
+                className="btn btn-on-panel px-7 py-3.5 text-[15px]"
               >
                 ابدأ الاختبار
               </Link>
@@ -193,7 +193,7 @@ export default async function LessonPage({
             </div>
           </nav>
 
-          <div className="mt-4 rounded-[24px] border border-line bg-green p-5 text-paper">
+          <div className="mt-4 panel rounded-[24px] p-5">
             <p className="text-[12px] text-paper/60">اختبر نفسك</p>
             <p className="mt-2 font-display text-[19px] leading-snug">{lesson.quiz.length} أسئلة</p>
             <p className="mt-1.5 text-[13px] leading-[1.8] text-paper/70">
@@ -201,7 +201,7 @@ export default async function LessonPage({
             </p>
             <Link
               href={`/chapter/${chapterSlug}/lesson/${lesson.slug}/quiz`}
-              className="btn mt-4 w-full bg-paper px-4 py-2.5 text-[14px] text-green hover:bg-white"
+              className="btn btn-on-panel mt-4 w-full px-4 py-2.5 text-[14px]"
             >
               ابدأ
             </Link>
