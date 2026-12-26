@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { chapters, getChapter } from "@/data/curriculum";
+import { exams } from "@/data/exams";
+import { lessons } from "@/data/lessons";
 
 export function generateStaticParams() {
   return chapters.map((chapter) => ({ chapter: chapter.slug }));
@@ -20,6 +22,10 @@ export default async function ChapterPage({ params }: { params: Promise<{ chapte
   const { chapter: slug } = await params;
   const chapter = getChapter(slug) ?? chapters[0];
   const readyLessons = chapter.lessons.filter((lesson) => lesson.ready);
+  const exam = exams[chapter.slug];
+  const termCount = chapter.lessons
+    .filter((lesson) => lesson.ready && lessons[lesson.slug])
+    .reduce((total, lesson) => total + lessons[lesson.slug].terms.length, 0);
 
   return (
     <>
@@ -65,7 +71,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ chapte
             </div>
             <div className="flex items-baseline justify-between gap-4 border-b border-line/70 py-3">
               <dt className="text-[13px] text-ink-soft">مصطلحات</dt>
-              <dd className="font-display text-[20px] text-green">١٢</dd>
+              <dd className="font-display text-[20px] text-green">{termCount}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 pt-3">
               <dt className="text-[13px] text-ink-soft">الترم</dt>
@@ -114,27 +120,37 @@ export default async function ChapterPage({ params }: { params: Promise<{ chapte
           )}
         </div>
 
-        <div className="mt-12 overflow-hidden panel rounded-[30px] px-7 py-8 md:px-10 md:py-10">
-          <div className="flex flex-wrap items-center justify-between gap-8">
-            <div className="max-w-[56ch]">
-              <p className="text-[13px] text-panel-ink/60">امتحان</p>
-              <h3 className="mt-2 font-display text-[27px]">امتحان الفصل الأول</h3>
-              <p className="mt-2.5 text-[15px] leading-[1.95] text-panel-ink/75">
-                أسئلة الكتاب مجمعة على شكل امتحان: اختيار من متعدد، وصح أو خطأ، وأكمل، وسؤال تحليلي،
-                وحالة. الأسئلة الموضوعية بتتصحح فورًا.
-              </p>
-              <p className="mt-2 text-[13px] text-panel-ink/50">
-                الأسئلة على الفصل كله، بنفس أنماط أسئلة الكتاب.
-              </p>
+        {exam ? (
+          <div className="mt-12 overflow-hidden panel rounded-[30px] px-7 py-8 md:px-10 md:py-10">
+            <div className="flex flex-wrap items-center justify-between gap-8">
+              <div className="max-w-[56ch]">
+                <p className="text-[13px] text-panel-ink/60">امتحان</p>
+                <h3 className="mt-2 font-display text-[27px]">{exam.title}</h3>
+                <p className="mt-2.5 text-[15px] leading-[1.95] text-panel-ink/75">
+                  أسئلة الكتاب مجمعة على شكل امتحان: اختيار من متعدد، وصح أو خطأ، وأكمل، وسؤال تحليلي،
+                  وحالة. الأسئلة الموضوعية بتتصحح فورًا.
+                </p>
+                <p className="mt-2 text-[13px] text-panel-ink/50">
+                  الأسئلة على الفصل كله، بنفس أنماط أسئلة الكتاب.
+                </p>
+              </div>
+              <Link
+                href={`/chapter/${chapter.slug}/exam`}
+                className="btn btn-on-panel px-7 py-3.5 text-[15px]"
+              >
+                ابدأ الامتحان
+              </Link>
             </div>
-            <Link
-              href={`/chapter/${chapter.slug}/exam`}
-              className="btn btn-on-panel px-7 py-3.5 text-[15px]"
-            >
-              ابدأ الامتحان
-            </Link>
           </div>
-        </div>
+        ) : (
+          <div className="mt-12 rounded-[30px] border border-line bg-card px-7 py-8 md:px-10 md:py-10">
+            <p className="text-[13px] text-ink-soft">امتحان</p>
+            <h3 className="mt-2 font-display text-[24px]">امتحان الفصل {chapter.number}</h3>
+            <p className="mt-2.5 max-w-[56ch] text-[15px] leading-[1.95] text-ink-soft">
+              بيتجهز مع باقي دروس الفصل: اختيار من متعدد، وصح أو خطأ، وأكمل، وسؤال تحليلي.
+            </p>
+          </div>
+        )}
       </section>
     </>
   );
