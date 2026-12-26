@@ -124,7 +124,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ chapte
                 وحالة. الأسئلة الموضوعية بتتصحح فورًا.
               </p>
               <p className="mt-2 text-[13px] text-paper/50">
-                الأسئلة الحالية على الدرس ١-١، وهتتوسّع مع باقي دروس الفصل.
+                الأسئلة على الفصل كله، بنفس أنماط أسئلة الكتاب.
               </p>
             </div>
             <Link
