@@ -79,7 +79,7 @@ export default async function QuizPage({
             href={nextHref}
             className="group flex flex-col rounded-[24px] panel px-6 py-5 transition-all duration-300 hover:-translate-y-0.5"
           >
-            <span className="flex items-center justify-between text-[12.5px] text-paper/60">
+            <span className="flex items-center justify-between text-[12.5px] text-panel-ink/60">
               {next && lessons[next.slug] ? "الدرس اللي بعده" : "بعد الاختبار"}
               <span className="transition-transform group-hover:-translate-x-1">←</span>
             </span>
