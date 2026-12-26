@@ -68,8 +68,8 @@ export const chapters: Chapter[] = [
         number: "٢-١",
         title: "تقنيات التشفير والمصادقة",
         summary: "التشفير، والتوقيع الرقمي، والشهادة الرقمية، وطرق المصادقة.",
-        minutes: 18,
-        ready: false,
+        minutes: 20,
+        ready: true,
       },
       {
         slug: "2-2",
