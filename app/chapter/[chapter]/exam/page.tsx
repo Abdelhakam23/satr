@@ -41,7 +41,7 @@ export default async function ExamPage({ params }: { params: Promise<{ chapter: 
 
           <div className="mt-5 flex flex-wrap items-center gap-2.5 text-[13px]">
             <span className="rounded-full border border-line bg-card px-3.5 py-1.5 text-ink-soft">
-              {questions.length} أسئلة
+              {questions.length} {questions.length >= 3 && questions.length <= 10 ? "أسئلة" : "سؤالًا"}
             </span>
             <span className="rounded-full border border-line bg-card px-3.5 py-1.5 text-ink-soft">
               الفصل {chapter?.number} كله
