@@ -660,6 +660,186 @@ function Stack() {
   );
 }
 
+function Vpn() {
+  return (
+    <svg viewBox="0 0 640 300" role="img" aria-label="نفق مشفر بين جهاز الموظف وشبكة الشركة">
+      <g className="dg-el">
+        <rect x="470" y="104" width="154" height="92" rx="16" fill="none" stroke={green} strokeWidth="1.5" />
+        <Label x={547} y={140} lines={["جهاز الموظف"]} fill={green} size={14} />
+        <Label x={547} y={166} lines={["من المنزل"]} fill={soft} size={13} />
+      </g>
+      <g className="dg-el">
+        <ellipse cx="320" cy="150" rx="112" ry="58" fill="none" stroke={neutral} strokeDasharray="5 6" />
+        <Label x={320} y={212} lines={["الإنترنت"]} fill={soft} size={13} />
+      </g>
+      <g className="dg-el">
+        <path d="M462 134 H 178" fill="none" stroke={gold} strokeWidth="1.7" strokeLinecap="round" />
+        <path d="M462 166 H 178" fill="none" stroke={gold} strokeWidth="1.7" strokeLinecap="round" />
+        <path d="M186 126 L 172 134 L 186 142 Z" fill={gold} />
+      </g>
+      <Label x={320} y={112} lines={["نفق مشفر"]} fill={gold} size={13} />
+      <g className="dg-el">
+        <rect x="24" y="104" width="146" height="92" rx="16" fill="none" stroke={green} strokeWidth="1.5" />
+        <Label x={97} y={140} lines={["شبكة الشركة"]} fill={green} size={14} />
+        <Label x={97} y={166} lines={["الموارد الداخلية"]} fill={soft} size={12} />
+      </g>
+    </svg>
+  );
+}
+
+function Dmz() {
+  return (
+    <svg viewBox="0 0 640 300" role="img" aria-label="المنطقة المعزولة بين الإنترنت والشبكة الداخلية">
+      <g className="dg-el">
+        <rect x="500" y="112" width="120" height="104" rx="14" fill="none" stroke={neutral} strokeWidth="1.4" />
+        <Label x={560} y={152} lines={["الإنترنت"]} fill={soft} size={13} />
+        <Label x={560} y={178} lines={["مستخدمون ومهاجم"]} fill={soft} size={11} />
+      </g>
+      <g className="dg-el">
+        <line x1="486" y1="112" x2="486" y2="216" stroke={green} strokeWidth="2" strokeDasharray="4 5" />
+        <Label x={486} y={64} lines={["جدار حماية"]} fill={green} size={11} />
+      </g>
+      <g className="dg-el">
+        <rect x="296" y="80" width="176" height="160" rx="18" fill="none" stroke={gold} strokeWidth="1.6" strokeDasharray="6 5" />
+        <Label x={384} y={104} lines={["DMZ"]} fill={gold} size={14} />
+        <rect x="314" y="116" width="140" height="44" rx="10" fill="none" stroke={green} strokeWidth="1.4" />
+        <Label x={384} y={144} lines={["خادم الويب"]} fill={green} size={13} />
+        <rect x="314" y="172" width="140" height="44" rx="10" fill="none" stroke={green} strokeWidth="1.4" />
+        <Label x={384} y={200} lines={["خادم البريد"]} fill={green} size={13} />
+      </g>
+      <g className="dg-el">
+        <line x1="280" y1="112" x2="280" y2="216" stroke={green} strokeWidth="2" strokeDasharray="4 5" />
+        <Label x={280} y={64} lines={["جدار حماية"]} fill={green} size={11} />
+      </g>
+      <g className="dg-el">
+        <rect x="24" y="80" width="240" height="160" rx="18" fill="none" stroke={green} strokeWidth="1.5" />
+        <Label x={144} y={106} lines={["الشبكة الداخلية"]} fill={green} size={14} />
+        <rect x="44" y="118" width="200" height="44" rx="10" fill="none" stroke={gold} strokeWidth="1.5" />
+        <Label x={144} y={146} lines={["قاعدة بيانات العملاء"]} fill={gold} size={13} />
+        <rect x="44" y="176" width="200" height="44" rx="10" fill="none" stroke={green} strokeWidth="1.3" />
+        <Label x={144} y={204} lines={["أجهزة الموظفين"]} fill={green} size={13} />
+      </g>
+    </svg>
+  );
+}
+
+function Layers() {
+  const rows = [
+    { title: "١ مدخل الشبكة", sub: "جدار حماية" },
+    { title: "٢ مسار الاتصال", sub: "VPN مشفّر" },
+    { title: "٣ وضع الخوادم", sub: "منطقة معزولة" },
+    { title: "٤ الأجهزة الطرفية", sub: "مكافحة فيروسات وتحديثات" },
+  ];
+  return (
+    <svg viewBox="0 0 640 300" role="img" aria-label="طبقات الدفاع في العمق الأربع">
+      {rows.map((row, index) => (
+        <g key={row.title} className="dg-el">
+          <rect x="120" y={26 + index * 58} width="400" height="48" rx="14" fill="none" stroke={index === 0 ? gold : green} strokeWidth="1.5" />
+          <Label x={508} y={46 + index * 58} lines={[row.title]} fill={index === 0 ? gold : green} size={14} anchor="end" />
+          <Label x={508} y={64 + index * 58} lines={[row.sub]} fill={soft} size={12} anchor="end" />
+        </g>
+      ))}
+      <g className="dg-el">
+        <path d="M96 50 H 56" fill="none" stroke={soft} strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M64 44 L 50 50 L 64 56 Z" fill={soft} />
+        <Label x={76} y={34} lines={["مهاجم"]} fill={soft} size={12} />
+      </g>
+    </svg>
+  );
+}
+
+function ZeroTrust() {
+  return (
+    <svg viewBox="0 0 640 300" role="img" aria-label="المحيط الأمني التقليدي مقابل نهج انعدام الثقة">
+      <g className="dg-el">
+        <rect x="340" y="34" width="276" height="216" rx="20" fill="none" stroke={neutral} />
+        <Label x={478} y={62} lines={["المحيط الأمني التقليدي"]} fill={soft} size={13} />
+        <rect x="372" y="82" width="212" height="112" rx="16" fill="none" stroke={soft} strokeWidth="1.4" strokeDasharray="6 5" />
+        <Label x={478} y={104} lines={["جوّه الشبكة"]} fill={soft} size={12} />
+        {[0, 1, 2].map((i) => (
+          <circle key={i} cx={412 + i * 62} cy={150} r="13" fill="none" stroke={soft} strokeWidth="1.4" />
+        ))}
+        <Label x={478} y={220} lines={["ثقة تلقائية"]} fill={soft} size={12} />
+        <Label x={478} y={240} lines={["الفشل جوّه = خطر كبير"]} fill={soft} size={11} />
+      </g>
+      <g className="dg-el">
+        <rect x="24" y="34" width="276" height="216" rx="20" fill="none" stroke={green} strokeWidth="1.6" />
+        <Label x={162} y={62} lines={["نهج انعدام الثقة"]} fill={green} size={13} />
+        {[0, 1, 2].map((i) => (
+          <g key={i}>
+            <circle cx={96 + i * 62} cy={124} r="13" fill="none" stroke={green} strokeWidth="1.4" />
+            <path d={`M${90 + i * 62} 124 l4 5 l7 -9`} fill="none" stroke={gold} strokeWidth="1.8" strokeLinecap="round" />
+          </g>
+        ))}
+        <Label x={162} y={166} lines={["تحقق من كل وصول"]} fill={green} size={12} />
+        <Label x={162} y={190} lines={["الهوية والصلاحيات والسياق"]} fill={soft} size={11} />
+        <Label x={162} y={226} lines={["مفيش ثقة تلقائية"]} fill={gold} size={12} />
+      </g>
+    </svg>
+  );
+}
+
+function IncidentFlow() {
+  const stages = [
+    "١ التحضير",
+    "٢ الاكتشاف",
+    "٣ الاحتواء",
+    "٤ إزالة التهديد",
+    "٥ الاستعادة",
+    "٦ الدروس المستفادة",
+  ];
+  return (
+    <svg viewBox="0 0 640 320" role="img" aria-label="المراحل الست للاستجابة للحوادث بالترتيب">
+      <line className="dg-draw" x1="596" y1="34" x2="596" y2="290" stroke={neutral} strokeWidth="1.4" strokeDasharray="5 6" />
+      {stages.map((stage, index) => {
+        const y = 18 + index * 48;
+        return (
+          <g key={stage} className="dg-el">
+            <rect x="120" y={y} width="446" height="36" rx="12" fill="none" stroke={index === 2 ? gold : green} strokeWidth="1.5" />
+            <Label x={556} y={y + 24} lines={[stage]} fill={index === 2 ? gold : green} size={14} anchor="end" />
+            <circle cx="596" cy={y + 18} r="13" fill="none" stroke={index === 2 ? gold : neutral} strokeWidth="1.3" />
+            <Label x={596} y={y + 23} lines={[`${index + 1}`]} fill={index === 2 ? gold : soft} size={12} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function RiskMatrix() {
+  const cols = ["منخفضة", "متوسطة", "عالية"];
+  const rows = ["عالية", "متوسطة", "منخفضة"];
+  const cells = [
+    ["متوسطة", "عالية", "عالية"],
+    ["منخفضة", "متوسطة", "عالية"],
+    ["منخفضة", "منخفضة", "متوسطة"],
+  ];
+  return (
+    <svg viewBox="0 0 640 320" role="img" aria-label="مصفوفة تقييم المخاطر: التأثير والاحتمالية">
+      {rows.map((row, r) =>
+        cols.map((col, c) => {
+          const label = cells[r][c];
+          const stroke = label === "عالية" ? gold : label === "متوسطة" ? green : neutral;
+          return (
+            <g key={row + col} className="dg-el">
+              <rect x={72 + c * 148} y={44 + r * 74} width="140" height="66" rx="12" fill="none" stroke={stroke} strokeWidth="1.5" />
+              <Label x={142 + c * 148} y={83 + r * 74} lines={[label]} fill={label === "منخفضة" ? soft : stroke} size={13} />
+            </g>
+          );
+        }),
+      )}
+      <Label x={320} y={288} lines={["الاحتمالية"]} fill={soft} size={13} />
+      {cols.map((col, c) => (
+        <Label key={col} x={142 + c * 148} y={34} lines={[col]} fill={soft} size={12} />
+      ))}
+      {rows.map((row, r) => (
+        <Label key={row} x={56} y={83 + r * 74} lines={[row]} fill={soft} size={12} anchor="end" />
+      ))}
+      <Label x={56} y={18} lines={["التأثير"]} fill={soft} size={12} anchor="end" />
+    </svg>
+  );
+}
+
 const diagrams: Record<string, { render: () => React.ReactElement; caption: string }> = {
   timeline: { render: () => <Timeline />, caption: "خمس مراحل، كل واحدة جابت جهاز جديد غيّر حياة الناس." },
   moore: { render: () => <Moore />, caption: "عدد الترانزستورات في الشريحة بيتضاعف تقريبًا كل سنتين." },
@@ -680,6 +860,12 @@ const diagrams: Record<string, { render: () => React.ReactElement; caption: stri
   keys: { render: () => <Keys />, caption: "مفتاح واحد مشترك للتشفير المتماثل، وزوج مفاتيح للمصادقة والاتفاق." },
   factors: { render: () => <Factors />, caption: "معرفة، وحيازة، وسمات حيوية. المصادقة الثنائية بتاخد عاملين من فئتين مختلفتين." },
   stack: { render: () => <Stack />, caption: "الأمان طبقات: كل تقنية بتسد باب، والجمع بينها هو اللي بيحمي الخدمة." },
+  vpn: { render: () => <Vpn />, caption: "الاتصال البعيد بيمشي في نفق مشفر جوّه الإنترنت، فالتنصت بيشوف نفق مش محتوى." },
+  dmz: { render: () => <Dmz />, caption: "الخوادم العامة في النص، بين جدارين: لو واحد اتخترق، قاعدة البيانات بعيدة." },
+  layers: { render: () => <Layers />, caption: "أربع طبقات، كل واحدة بتشيل جزء من الخطر، وفشل واحدة مش معناه فشل الكل." },
+  zerotrust: { render: () => <ZeroTrust />, caption: "المحيط بيثق في المكان، وانعدام الثقة بيتحقق من كل طلب." },
+  incidentflow: { render: () => <IncidentFlow />, caption: "ست مراحل بالترتيب، والاحتواء قبل إزالة التهديد: وقف الانتشار الأول." },
+  riskmatrix: { render: () => <RiskMatrix />, caption: "الاحتمالية على المحور الأفقي، والتأثير على الرأسي: أعلى خلية هي أعلى أولوية." },
 };
 
 export function Diagram({ name }: { name: string }) {
