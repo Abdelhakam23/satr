@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah-sans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah-sans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah-sans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Display";
+  src: url("/fonts/thmanyah-serif-display-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Display";
+  src: url("/fonts/thmanyah-serif-display-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Display";
+  src: url("/fonts/thmanyah-serif-display-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Text";
+  src: url("/fonts/thmanyah-serif-text-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --color-paper: #f7f2e6;
+  --color-paper-2: #f0e9d8;
+  --color-card: #fffdf8;
+  --color-ink: #0f211a;
+  --color-ink-soft: #44534a;
+  --color-line: #e0d6c1;
+  --color-line-soft: #ebe3d2;
+  --color-green: #0d3a2c;
+  --color-green-2: #17553f;
+  --color-gold: #a67c3d;
+  --color-terra: #a4502c;
+
+  --font-sans: "Thmanyah Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Thmanyah Display", "Thmanyah Sans", serif;
+  --font-text: "Thmanyah Text", "Thmanyah Display", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  ::selection {
+    background: var(--color-green);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-green-2);
+    outline-offset: 3px;
+  }
+}
+
+.container-page {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .container-page {
+    padding-inline: 32px;
+  }
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-gold);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  font-weight: 500;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--color-green);
+  color: #f7f2e6;
+}
+
+.btn-primary:hover {
+  background: var(--color-green-2);
+}
+
+.btn-ghost {
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+}
+
+.btn-ghost:hover {
+  background: var(--color-card);
+  border-color: #cbbfa6;
+}
+
+.paper-grid {
+  background-image:
+    linear-gradient(to left, rgba(13, 58, 44, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 58, 44, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.glow {
+  animation: drift 24s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(5%, -4%, 0) scale(1.12);
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-in {
+  animation: rise 0.85s cubic-bezier(0.16, 0.84, 0.3, 1) forwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lesson-body p {
+  font-size: 17.5px;
+  line-height: 2;
+  color: #1a2c24;
+}
+
+.lesson-body p + p {
+  margin-top: 18px;
+}
+
+.lesson-body ul {
+  display: grid;
+  gap: 14px;
+}
+
+.lesson-body li {
+  font-size: 17.5px;
+  line-height: 1.95;
+  padding-inline-start: 22px;
+  position: relative;
+  color: #1a2c24;
+}
+
+.lesson-body li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 14px;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--color-gold);
+}
+
+.lesson-index li {
+  padding-inline-start: 0;
+}
+
+.lesson-index li::before {
+  display: none;
+}
+
+.book-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 15px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: var(--color-card);
+}
+
+.book-table th {
+  background: var(--color-paper-2);
+  font-weight: 500;
+  text-align: right;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: var(--color-green);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.book-table td {
+  padding: 14px 16px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-line-soft);
+  line-height: 1.8;
+}
+
+.book-table tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow,
+  .reveal.is-in {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
