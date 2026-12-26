@@ -510,6 +510,156 @@ function Principles() {
   );
 }
 
+
+function Handshake() {
+  return (
+    <svg viewBox="0 0 640 300" role="img" aria-label="تدفق اتصال HTTPS بين المتصفح والخادم">
+      <rect className="dg-el" x="452" y="52" width="158" height="196" rx="18" fill="none" stroke={green} strokeWidth="1.6" />
+      <Label x={531} y={98} lines={["المتصفح"]} fill={green} size={15} />
+      <Label x={531} y={124} lines={["العميل"]} fill={soft} size={13} />
+      <g stroke={neutral} strokeWidth="1.2">
+        <line x1="478" y1="146" x2="584" y2="146" />
+        <line x1="478" y1="168" x2="560" y2="168" />
+      </g>
+
+      <rect className="dg-el" x="30" y="52" width="158" height="196" rx="18" fill="none" stroke={green} strokeWidth="1.6" />
+      <Label x={109} y={98} lines={["الخادم"]} fill={green} size={15} />
+      <Label x={109} y={124} lines={["المفتاح الخاص"]} fill={soft} size={13} />
+      <g stroke={neutral} strokeWidth="1.2">
+        <line x1="56" y1="146" x2="162" y2="146" />
+        <line x1="56" y1="168" x2="138" y2="168" />
+      </g>
+
+      <g className="dg-el">
+        <path d="M206 86 H 438" fill="none" stroke={gold} strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M430 80 L 442 86 L 430 92 Z" fill={gold} />
+        <Label x={322} y={74} lines={["١ الشهادة الرقمية"]} fill={gold} size={13} />
+      </g>
+      <g className="dg-el">
+        <path d="M206 146 H 438" fill="none" stroke={gold} strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M430 140 L 442 146 L 430 152 Z" fill={gold} />
+        <path d="M214 140 L 202 146 L 214 152 Z" fill={gold} />
+        <Label x={322} y={134} lines={["٢ مفاتيح الجلسة"]} fill={gold} size={13} />
+      </g>
+      <g className="dg-el">
+        <path d="M206 206 H 438" fill="none" stroke={green} strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M430 200 L 442 206 L 430 212 Z" fill={green} />
+        <path d="M214 200 L 202 206 L 214 212 Z" fill={green} />
+        <Label x={322} y={194} lines={["٣ بيانات مشفرة"]} fill={green} size={13} />
+      </g>
+    </svg>
+  );
+}
+
+function Keys() {
+  const key = (x: number, y: number, color: string) => (
+    <g stroke={color} strokeWidth="1.8" fill="none" strokeLinecap="round">
+      <circle cx={x} cy={y} r="9" />
+      <line x1={x + 9} y1={y} x2={x + 46} y2={y} />
+      <line x1={x + 36} y1={y} x2={x + 36} y2={y + 10} />
+      <line x1={x + 44} y1={y} x2={x + 44} y2={y + 8} />
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 640 300" role="img" aria-label="التشفير المتماثل مقابل التشفير بالمفتاح العام">
+      <rect className="dg-el" x="330" y="40" width="286" height="220" rx="20" fill="none" stroke={green} strokeWidth="1.6" />
+      <Label x={473} y={72} lines={["التشفير المتماثل"]} fill={green} size={15} />
+      {key(420, 130, green)}
+      <Label x={473} y={196} lines={["مفتاح واحد مشترك", "للطرفين"]} fill={soft} size={13} />
+      <Label x={473} y={240} lines={["سريع، وبيحمي بيانات الجلسة"]} fill={soft} size={13} />
+
+      <rect className="dg-el" x="24" y="40" width="286" height="220" rx="20" fill="none" stroke={gold} strokeWidth="1.6" />
+      <Label x={167} y={72} lines={["التشفير بالمفتاح العام"]} fill={gold} size={15} />
+      {key(78, 122, gold)}
+      {key(78, 168, green)}
+      <Label x={167} y={196} lines={["مفتاح عام بيتشارك", "ومفتاح خاص بيفضل معاك"]} fill={soft} size={13} />
+      <Label x={167} y={240} lines={["للمصادقة والاتفاق على المفاتيح"]} fill={soft} size={13} />
+    </svg>
+  );
+}
+
+function Factors() {
+  return (
+    <svg viewBox="0 0 640 300" role="img" aria-label="فئات عوامل المصادقة الثلاث">
+      <g className="dg-el">
+        <rect x="440" y="30" width="176" height="120" rx="18" fill="none" stroke={green} strokeWidth="1.6" />
+        <g fill={green}>
+          <circle cx="500" cy="78" r="5" />
+          <circle cx="520" cy="78" r="5" />
+          <circle cx="540" cy="78" r="5" />
+          <circle cx="560" cy="78" r="5" />
+        </g>
+        <Label x={528} y={116} lines={["المعرفة"]} fill={green} size={15} />
+        <Label x={528} y={138} lines={["كلمة مرور"]} fill={soft} size={13} />
+      </g>
+      <g className="dg-el">
+        <rect x="232" y="30" width="176" height="120" rx="18" fill="none" stroke={green} strokeWidth="1.6" />
+        <rect x="300" y="58" width="40" height="44" rx="8" fill="none" stroke={green} strokeWidth="1.6" />
+        <line x1="312" y1="92" x2="328" y2="92" stroke={green} strokeWidth="1.6" strokeLinecap="round" />
+        <Label x={320} y={116} lines={["الحيازة"]} fill={green} size={15} />
+        <Label x={320} y={138} lines={["هاتف أو بطاقة"]} fill={soft} size={13} />
+      </g>
+      <g className="dg-el">
+        <rect x="24" y="30" width="176" height="120" rx="18" fill="none" stroke={green} strokeWidth="1.6" />
+        <g fill="none" stroke={green} strokeWidth="1.5" strokeLinecap="round">
+          <path d="M96 96 a 20 20 0 0 1 40 0" />
+          <path d="M104 96 a 12 12 0 0 1 24 0" />
+          <path d="M112 96 a 4 4 0 0 1 8 0" />
+        </g>
+        <Label x={112} y={116} lines={["السمات الحيوية"]} fill={green} size={15} />
+        <Label x={112} y={138} lines={["بصمة أو وجه"]} fill={soft} size={13} />
+      </g>
+
+      <path className="dg-el" d="M528 156 V 186 H 320 V 156" fill="none" stroke={gold} strokeWidth="1.4" strokeDasharray="4 6" />
+      <path className="dg-el" d="M112 156 V 186 H 320" fill="none" stroke={gold} strokeWidth="1.4" strokeDasharray="4 6" />
+      <g className="dg-el">
+        <rect x="196" y="200" width="248" height="58" rx="14" fill="none" stroke={gold} strokeWidth="1.7" />
+        <Label x={320} y={224} lines={["عاملين من فئتين مختلفتين"]} fill={gold} size={14} />
+        <Label x={320} y={246} lines={["= مصادقة ثنائية"]} fill={gold} size={14} />
+      </g>
+    </svg>
+  );
+}
+
+function Stack() {
+  const layers = [
+    { y: 46, label: "التشفير" },
+    { y: 96, label: "الشهادة الرقمية" },
+    { y: 146, label: "التوقيع الرقمي" },
+    { y: 196, label: "المصادقة الثنائية" },
+  ];
+  return (
+    <svg viewBox="0 0 640 300" role="img" aria-label="طبقات الحماية حول الخدمة">
+      <g className="dg-el">
+        <rect x="24" y="106" width="120" height="82" rx="16" fill="none" stroke={neutral} strokeWidth="1.4" />
+        <Label x={84} y={142} lines={["تهديدات"]} fill={soft} size={14} />
+        <Label x={84} y={164} lines={["متنوعة"]} fill={soft} size={14} />
+      </g>
+      <g className="dg-el">
+        <path d="M150 146 H 208" fill="none" stroke={soft} strokeWidth="1.5" strokeLinecap="round" />
+        <line x1="200" y1="136" x2="212" y2="156" stroke={gold} strokeWidth="1.8" strokeLinecap="round" />
+        <line x1="212" y1="136" x2="200" y2="156" stroke={gold} strokeWidth="1.8" strokeLinecap="round" />
+      </g>
+      {layers.map((layer) => (
+        <g key={layer.label} className="dg-el">
+          <rect x="222" y={layer.y} width="196" height="38" rx="12" fill="none" stroke={green} strokeWidth="1.5" />
+          <Label x={320} y={layer.y + 25} lines={[layer.label]} fill={green} size={14} />
+        </g>
+      ))}
+      <g className="dg-el">
+        <path d="M426 146 H 462" fill="none" stroke={green} strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M454 140 L 466 146 L 454 152 Z" fill={green} />
+      </g>
+      <g className="dg-el">
+        <rect x="474" y="96" width="142" height="100" rx="18" fill="none" stroke={gold} strokeWidth="1.7" />
+        <Label x={545} y={136} lines={["الخدمة"]} fill={gold} size={15} />
+        <Label x={545} y={160} lines={["والحساب"]} fill={gold} size={15} />
+      </g>
+      <Label x={320} y={266} lines={["كل طبقة بتقلل الخطر، ومفيش طبقة لوحدها بتمنعه تمامًا"]} fill={soft} size={13} />
+    </svg>
+  );
+}
+
 const diagrams: Record<string, { render: () => React.ReactElement; caption: string }> = {
   timeline: { render: () => <Timeline />, caption: "خمس مراحل، كل واحدة جابت جهاز جديد غيّر حياة الناس." },
   moore: { render: () => <Moore />, caption: "عدد الترانزستورات في الشريحة بيتضاعف تقريبًا كل سنتين." },
@@ -526,6 +676,10 @@ const diagrams: Record<string, { render: () => React.ReactElement; caption: stri
   deep: { render: () => <Deep />, caption: "شبكة عصبية متعددة الطبقات: كل طبقة بتغذّي اللي بعدها." },
   genai: { render: () => <Genai />, caption: "الطلب بيدخل، والنموذج بيولّد مخرَج جديد شبه اللي اتعلمه." },
   hallucination: { render: () => <Hallucination />, caption: "الشكل مرتب، والجملة الغلط جوّاه. المصدر هو الحكم." },
+  handshake: { render: () => <Handshake />, caption: "المفتاح العام في المصافحة، والتشفير المتماثل بعدها: أمان وكفاءة في نفس الاتصال." },
+  keys: { render: () => <Keys />, caption: "مفتاح واحد مشترك للتشفير المتماثل، وزوج مفاتيح للمصادقة والاتفاق." },
+  factors: { render: () => <Factors />, caption: "معرفة، وحيازة، وسمات حيوية. المصادقة الثنائية بتاخد عاملين من فئتين مختلفتين." },
+  stack: { render: () => <Stack />, caption: "الأمان طبقات: كل تقنية بتسد باب، والجمع بينها هو اللي بيحمي الخدمة." },
 };
 
 export function Diagram({ name }: { name: string }) {
