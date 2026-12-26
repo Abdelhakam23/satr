@@ -36,7 +36,7 @@ export function ExamRunner({ exam, lessonHref }: ExamRunnerProps) {
   return (
     <div className="grid gap-8">
       {submitted && (
-        <div className="rounded-[26px] border border-line bg-green p-7 text-paper md:p-8">
+        <div className="panel rounded-[26px] border border-line p-7 md:p-8">
           <p className="text-[13px] text-paper/70">الدرجة الموضوعية</p>
           <p className="mt-2 font-display text-[46px] leading-none">
             {score.correct} من {score.total}
@@ -72,7 +72,7 @@ export function ExamRunner({ exam, lessonHref }: ExamRunnerProps) {
                   {graded && (
                     <span
                       className={`mt-1 shrink-0 rounded-full px-3 py-1 text-[12.5px] ${
-                        correct ? "bg-[#e8f0e9] text-green" : "bg-[#f8e7e1] text-terra"
+                        correct ? "state-ok" : "state-bad"
                       }`}
                     >
                       {correct ? "صح" : "خطأ"}
@@ -102,7 +102,7 @@ export function ExamRunner({ exam, lessonHref }: ExamRunnerProps) {
                 </div>
 
                 {submitted && question.kind === "open" && (
-                  <div className="mt-4 rounded-2xl border border-green/30 bg-[#e8f0e9] px-4 py-4">
+                  <div className="mt-4 state-ok rounded-2xl border border-green/30 px-4 py-4">
                     <p className="text-[13px] font-medium text-green">الإجابة النموذجية</p>
                     <div className="mt-2 space-y-2">
                       {question.answer.split("\n").map((line, index) => (
