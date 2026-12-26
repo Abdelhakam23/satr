@@ -86,8 +86,8 @@
   --color-green-2: #bde3cb;
   --color-gold: #dcb47a;
   --color-terra: #e69470;
-  --color-panel: #12352a;
-  --color-panel-2: #174434;
+  --color-panel: #141f19;
+  --color-panel-2: #1a2821;
   --color-panel-ink: #f1eee3;
   --color-ok: #9ed3b6;
   --color-ok-soft: #163024;
@@ -173,7 +173,26 @@
 }
 
 .dark .btn-primary {
-  color: var(--color-paper);
+  background: #1d5942;
+  color: #f1eee3;
+}
+
+.dark .btn-primary:hover {
+  background: #246b50;
+}
+
+.dark .btn-on-panel {
+  background: #1d5942;
+  color: #f1eee3;
+}
+
+.dark .btn-on-panel:hover {
+  background: #246b50;
+}
+
+.dark .panel {
+  border-color: var(--color-line);
+  box-shadow: inset 0 1px 0 rgba(241, 238, 227, 0.04);
 }
 
 .btn-on-panel {
@@ -202,6 +221,10 @@
 .panel {
   background-color: var(--color-panel);
   color: var(--color-panel-ink);
+}
+
+.panel a:hover {
+  color: inherit;
 }
 
 .panel-soft {
