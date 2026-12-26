@@ -2,9 +2,11 @@ import type { Lesson } from "./types";
 import { lesson11 } from "./lesson-1-1";
 import { lesson12 } from "./lesson-1-2";
 import { lesson13 } from "./lesson-1-3";
+import { lesson14 } from "./lesson-1-4";
 
 export const lessons: Record<string, Lesson> = {
   "1-1": lesson11,
   "1-2": lesson12,
   "1-3": lesson13,
+  "1-4": lesson14,
 };
