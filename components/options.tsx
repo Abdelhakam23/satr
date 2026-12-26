@@ -30,8 +30,8 @@ function optionState(index: number, question: Question, answer: Answer, revealed
 const styles: Record<string, string> = {
   idle: "border-line bg-card hover:border-green/40 hover:bg-paper-2/40",
   selected: "border-green bg-paper-2/60",
-  correct: "border-green bg-[#e8f0e9] text-green",
-  wrong: "border-terra bg-[#f8e7e1] text-terra",
+  correct: "border-green state-ok",
+  wrong: "border-terra state-bad",
 };
 
 export function Options({ question, answer, revealed, disabled, onSelect }: OptionsProps) {
@@ -117,7 +117,7 @@ export function Feedback({ question, answer }: { question: Question; answer: Ans
   return (
     <div
       className={`mt-4 rounded-2xl border px-4 py-3 text-[15px] leading-[1.9] ${
-        correct ? "border-green/40 bg-[#e8f0e9] text-green" : "border-terra/40 bg-[#f8e7e1] text-terra"
+        correct ? "border-green/40 state-ok" : "border-terra/40 state-bad"
       }`}
     >
       <p className="font-medium">{correct ? "إجابة صحيحة" : "إجابة غير صحيحة"}</p>
