@@ -52,7 +52,7 @@ export function QuizRunner({ questions, lessonHref }: QuizRunnerProps) {
         <div className="rounded-[26px] border border-line bg-card p-8 md:p-10">
           <p className="text-[13px] font-medium text-gold">نتيجة الاختبار</p>
           <p className="mt-3 font-display text-[52px] leading-none text-green">
-            {correctCount} / {questions.length}
+            {correctCount} من {questions.length}
           </p>
           <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.95] text-ink-soft">
             {correctCount === questions.length
