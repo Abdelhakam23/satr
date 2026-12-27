@@ -2,6 +2,7 @@ import type { Block } from "@/data/types";
 import { InlineCheck } from "./inline-check";
 import { Steps } from "./steps";
 import { Diagram } from "./diagrams";
+import { Challenge } from "./challenge";
 
 const letters = ["أ", "ب", "جـ", "د", "هـ", "و"];
 
@@ -96,7 +97,7 @@ function ConceptBlock({ block }: { block: Extract<Block, { kind: "concept" }> })
   );
 }
 
-export function Blocks({ blocks }: { blocks: Block[] }) {
+export function Blocks({ blocks, slug }: { blocks: Block[]; slug: string }) {
   return (
     <div className="grid gap-6">
       {blocks.map((block, index) => {
@@ -164,6 +165,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           return (
             <InlineCheck
               key={index}
+              slug={slug}
               prompt={block.prompt}
               options={block.options}
               correct={block.correct}
@@ -193,6 +195,10 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
 
         if (block.kind === "figure") {
           return <Diagram key={index} name={block.name} />;
+        }
+
+        if (block.kind === "challenge") {
+          return <Challenge key={index} block={block} slug={slug} />;
         }
 
         if (block.kind === "steps") {
