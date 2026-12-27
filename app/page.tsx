@@ -52,7 +52,7 @@ export default function HomePage() {
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link href="/chapter/1/lesson/1-1" className="btn btn-primary sheen px-7 py-3.5 text-[15px]">
-                ابدأ الدرس ١-١
+                ابدأ الدرس ١‎-‎١
               </Link>
               <Link href="/chapter/1" className="btn btn-ghost px-7 py-3.5 text-[15px]">
                 شوف الفصل الأول
