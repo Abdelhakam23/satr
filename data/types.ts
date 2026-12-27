@@ -13,7 +13,16 @@ export type Block =
   | { kind: "check"; prompt: string; options: string[]; correct: number; reason: string }
   | { kind: "caution"; title: string; text: string }
   | { kind: "steps"; title: string; intro?: string; steps: string[]; result: string }
-  | { kind: "figure"; name: string };
+  | { kind: "figure"; name: string }
+  | { kind: "challenge"; title: string; prompt: string; mode: "order"; items: string[] }
+  | { kind: "challenge"; title: string; prompt: string; mode: "pick"; options: string[]; correct: number }
+  | {
+      kind: "challenge";
+      title: string;
+      prompt: string;
+      mode: "match";
+      pairs: { left: string; right: string }[];
+    };
 
 export type Section = {
   id: string;
