@@ -6,7 +6,7 @@ import { Blocks } from "@/components/blocks";
 import { ExerciseCard } from "@/components/exercise-card";
 import { Reveal } from "@/components/reveal";
 import { LessonIndex } from "@/components/lesson-index";
-import { LessonProgress, LessonResume } from "@/components/lesson-progress";
+import { LessonPoints, LessonProgress, LessonResume } from "@/components/lesson-progress";
 
 export function generateStaticParams() {
   return Object.keys(lessons).map((lesson) => ({ chapter: lesson.split("-")[0], lesson }));
@@ -81,6 +81,7 @@ export default async function LessonPage({
             <span className="rounded-full border border-line bg-card px-3.5 py-1.5 text-ink-soft">
               {lesson.quiz.length} أسئلة في الاختبار
             </span>
+            {interactive && <LessonPoints slug={lessonSlug} />}
           </div>
 
           <p className="mt-9 text-[12px] text-gold">أهداف الدرس</p>
