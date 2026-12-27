@@ -3,6 +3,7 @@ import Link from "next/link";
 import { chapters, getChapter } from "@/data/curriculum";
 import { exams } from "@/data/exams";
 import { lessons } from "@/data/lessons";
+import { minutesLabel } from "@/lib/arabic";
 
 export function generateStaticParams() {
   return chapters.map((chapter) => ({ chapter: chapter.slug }));
@@ -96,7 +97,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ chapte
                 <div className="flex-1">
                   <h3 className="text-[21px] leading-snug">{lesson.title}</h3>
                   <p className="mt-2 text-[15px] leading-[1.9] text-ink-soft">{lesson.summary}</p>
-                  <p className="mt-3 text-[13px] text-ink-soft">{lesson.minutes} دقيقة قراية</p>
+                  <p className="mt-3 text-[13px] text-ink-soft">{minutesLabel(lesson.minutes)}</p>
                 </div>
                 <span className="mt-1 hidden shrink-0 state-ok rounded-full px-3.5 py-1.5 text-[12.5px] font-medium sm:block">
                   ابدأ الدرس
