@@ -101,7 +101,7 @@ export const chapters: Chapter[] = [
         title: "البنية العامة لتطبيقات الويب",
         summary: "الواجهة الأمامية والخلفية، وطبقات التطبيق.",
         minutes: 18,
-        ready: false,
+        ready: true,
       },
       {
         slug: "3-2",
