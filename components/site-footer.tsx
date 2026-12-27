@@ -17,7 +17,7 @@ export function SiteFooter() {
           <ul className="mt-3 grid gap-2 text-[15px] text-panel-ink/85">
             <li>
               <Link href="/chapter/1/lesson/1-1" className="transition hover:text-panel-ink">
-                الدرس ١-١: تطور تكنولوجيا المعلومات
+                الدرس ١‎-‎١: تطور تكنولوجيا المعلومات
               </Link>
             </li>
             <li>
