@@ -902,6 +902,125 @@ function WebFlow() {
   );
 }
 
+function ClientServer() {
+  const clients = [
+    { y: 44, lines: ["متصفح الويب"] },
+    { y: 118, lines: ["تطبيق الهاتف"] },
+    { y: 192, lines: ["جهاز تاني"] },
+  ];
+  return (
+    <svg viewBox="0 0 640 300" role="img" aria-label="عدة عملاء بيبعتوا طلبات لخادم واحد">
+      <g className="dg-el">
+        <rect x="90" y="44" width="190" height="212" rx="18" fill="none" stroke={green} strokeWidth="1.6" />
+        <Label x={185} y={140} lines={["الخادم"]} fill={green} size={16} />
+        <Label x={185} y={166} lines={["بيستقبل ويعالج ويرد"]} fill={soft} size={12} />
+      </g>
+      <Label x={545} y={28} lines={["عملاء"]} fill={soft} size={12} />
+      {clients.map((client) => (
+        <g key={client.y} className="dg-el">
+          <rect x="470" y={client.y} width="150" height="56" rx="14" fill="none" stroke={neutral} strokeWidth="1.4" />
+          <Label x={545} y={client.y + 34} lines={client.lines} fill={soft} size={13} />
+        </g>
+      ))}
+      {[72, 146, 220].map((y) => (
+        <g key={y} className="dg-el">
+          <path d={`M466 ${y} H 288`} fill="none" stroke={gold} strokeWidth="1.6" />
+          <path d={`M296 ${y - 6} L 284 ${y} L 296 ${y + 6} Z`} fill={gold} />
+        </g>
+      ))}
+      <Label x={377} y={62} lines={["طلبات"]} fill={gold} size={12} />
+      <g className="dg-el">
+        <path d="M284 262 H 466" fill="none" stroke={soft} strokeWidth="1.5" strokeDasharray="6 5" />
+        <path d="M458 256 L 470 262 L 458 268 Z" fill={soft} />
+      </g>
+      <Label x={377} y={292} lines={["استجابات"]} fill={soft} size={12} />
+    </svg>
+  );
+}
+
+function HttpCycle() {
+  return (
+    <svg viewBox="0 0 640 300" role="img" aria-label="دورة الطلب والاستجابة بين العميل والخادم">
+      <g className="dg-el">
+        <rect x="470" y="110" width="140" height="80" rx="16" fill="none" stroke={neutral} strokeWidth="1.5" />
+        <Label x={540} y={156} lines={["العميل"]} fill={soft} size={15} />
+      </g>
+      <g className="dg-el">
+        <rect x="30" y="110" width="140" height="80" rx="16" fill="none" stroke={green} strokeWidth="1.5" />
+        <Label x={100} y={156} lines={["الخادم"]} fill={green} size={15} />
+      </g>
+      <g className="dg-el">
+        <path d="M466 132 H 176" fill="none" stroke={gold} strokeWidth="1.7" />
+        <path d="M184 126 L 172 132 L 184 138 Z" fill={gold} />
+      </g>
+      <Label x={320} y={110} lines={["طلب"]} fill={gold} size={13} />
+      <Label x={320} y={90} lines={["GET / POST"]} fill={soft} size={11} />
+      <g className="dg-el">
+        <path d="M176 168 H 466" fill="none" stroke={soft} strokeWidth="1.5" strokeDasharray="6 5" />
+        <path d="M458 162 L 470 168 L 458 174 Z" fill={soft} />
+      </g>
+      <Label x={320} y={194} lines={["استجابة"]} fill={soft} size={13} />
+      <Label x={320} y={214} lines={["رمز حالة + JSON"]} fill={soft} size={11} />
+      <Label x={320} y={268} lines={["دورة واحدة: العميل بيطلب، والخادم بيرد"]} fill={soft} size={12} />
+    </svg>
+  );
+}
+
+function TechRoles() {
+  const techs = [
+    { x: 430, title: "HTML", role: "البنية", sub: "عناوين وفقرات وروابط", analogy: "هيكل المبنى" },
+    { x: 235, title: "CSS", role: "المظهر", sub: "ألوان وتخطيط وخطوط", analogy: "الديكور الداخلي" },
+    { x: 40, title: "JavaScript", role: "السلوك", sub: "تفاعل وتحديث", analogy: "الكهرباء والسباكة" },
+  ];
+  return (
+    <svg viewBox="0 0 640 300" role="img" aria-label="أدوار HTML و CSS و JavaScript في صفحة واحدة">
+      <Label x={320} y={30} lines={["صفحة ويب واحدة"]} fill={soft} size={12} />
+      {techs.map((tech) => (
+        <g key={tech.title} className="dg-el">
+          <rect x={tech.x} y="54" width="170" height="126" rx="16" fill="none" stroke={green} strokeWidth="1.5" />
+          <Label x={tech.x + 85} y={86} lines={[tech.title]} fill={green} size={15} />
+          <Label x={tech.x + 85} y={116} lines={[tech.role]} fill={gold} size={13} />
+          <Label x={tech.x + 85} y={144} lines={[tech.sub]} fill={soft} size={12} />
+          <Label x={tech.x + 85} y={204} lines={[tech.analogy]} fill={soft} size={12} />
+        </g>
+      ))}
+      <Label x={320} y={272} lines={["البنية، والمظهر، والسلوك في صفحة واحدة"]} fill={soft} size={12} />
+    </svg>
+  );
+}
+
+function Responsive() {
+  const screens = [
+    { x: 402, w: 220, label: "كمبيوتر", cards: [[16, 0, 92], [16, 1, 92], [116, 0, 92], [116, 1, 92]] },
+    { x: 250, w: 130, label: "تابلت", cards: [[14, 0, 102], [14, 1, 102], [14, 2, 102]] },
+    { x: 96, w: 84, label: "موبايل", cards: [[12, 0, 60], [12, 1, 60], [12, 2, 60], [12, 3, 60]] },
+  ];
+  return (
+    <svg viewBox="0 0 640 300" role="img" aria-label="نفس المحتوى على ثلاث شاشات مختلفة">
+      {screens.map((screen) => (
+        <g key={screen.label} className="dg-el">
+          <rect x={screen.x} y="46" width={screen.w} height="164" rx="14" fill="none" stroke={green} strokeWidth="1.5" />
+          {screen.cards.map((card, index) => (
+            <rect
+              key={index}
+              x={screen.x + (card[0] as number)}
+              y={62 + (card[1] as number) * 34}
+              width={card[2] as number}
+              height="24"
+              rx="7"
+              fill="none"
+              stroke={neutral}
+              strokeWidth="1.2"
+            />
+          ))}
+          <Label x={screen.x + screen.w / 2} y={238} lines={[screen.label]} fill={soft} size={13} />
+        </g>
+      ))}
+      <Label x={320} y={278} lines={["نفس المحتوى، والتخطيط بيتظبط على كل شاشة"]} fill={soft} size={12} />
+    </svg>
+  );
+}
+
 const diagrams: Record<string, { render: () => React.ReactElement; caption: string }> = {
   timeline: { render: () => <Timeline />, caption: "خمس مراحل، كل واحدة جابت جهاز جديد غيّر حياة الناس." },
   moore: { render: () => <Moore />, caption: "عدد الترانزستورات في الشريحة بيتضاعف تقريبًا كل سنتين." },
@@ -930,6 +1049,10 @@ const diagrams: Record<string, { render: () => React.ReactElement; caption: stri
   riskmatrix: { render: () => <RiskMatrix />, caption: "الاحتمالية على المحور الأفقي، والتأثير على الرأسي: أعلى خلية هي أعلى أولوية." },
   weblayers: { render: () => <WebLayers />, caption: "ثلاث طبقات فوق بعض: عرض في المتصفح، ومعالجة على الخادم، وتخزين في البيانات." },
   webflow: { render: () => <WebFlow />, caption: "الطلب بيمشي من المستخدم للبيانات، والنتيجة بترجع في نفس الطريق." },
+  clientServer: { render: () => <ClientServer />, caption: "عملاء بيبعتوا طلبات، وخادم واحد بيستقبل ويعالج ويرد." },
+  httpCycle: { render: () => <HttpCycle />, caption: "دورة واحدة: طلب من العميل، واستجابة من الخادم." },
+  techRoles: { render: () => <TechRoles />, caption: "تلات تقنيات على صفحة واحدة: بنية، ومظهر، وسلوك." },
+  responsive: { render: () => <Responsive />, caption: "نفس المحتوى بيتظبط على الكمبيوتر والتابلت والموبايل." },
 };
 
 export function Diagram({ name }: { name: string }) {
