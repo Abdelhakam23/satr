@@ -109,7 +109,7 @@ export const chapters: Chapter[] = [
         title: "طرق الاتصال في تطبيقات الويب",
         summary: "بروتوكولات الاتصال، وواجهة برمجة التطبيقات.",
         minutes: 18,
-        ready: false,
+        ready: true,
       },
       {
         slug: "3-3",
@@ -117,7 +117,7 @@ export const chapters: Chapter[] = [
         title: "أساسيات تكنولوجيا الواجهة الأمامية",
         summary: "أدوار التقنيات الثلاث في الصفحة، وأطر العمل، وإمكانية الوصول.",
         minutes: 20,
-        ready: false,
+        ready: true,
       },
     ],
   },
