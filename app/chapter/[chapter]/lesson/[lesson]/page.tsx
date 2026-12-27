@@ -7,6 +7,7 @@ import { ExerciseCard } from "@/components/exercise-card";
 import { Reveal } from "@/components/reveal";
 import { LessonIndex } from "@/components/lesson-index";
 import { LessonPoints, LessonProgress, LessonResume } from "@/components/lesson-progress";
+import { minutesLabel, quizLabel, termsLabel } from "@/lib/arabic";
 
 export function generateStaticParams() {
   return Object.keys(lessons).map((lesson) => ({ chapter: lesson.split("-")[0], lesson }));
@@ -73,13 +74,13 @@ export default async function LessonPage({
 
           <div className="mt-7 flex flex-wrap items-center gap-2.5 text-[13px]">
             <span className="rounded-full border border-line bg-card px-3.5 py-1.5 text-ink-soft">
-              {lesson.minutes} دقيقة قراية
+              {minutesLabel(lesson.minutes)}
             </span>
             <span className="rounded-full border border-line bg-card px-3.5 py-1.5 text-ink-soft">
-              {lesson.terms.length} مصطلح
+              {termsLabel(lesson.terms.length)}
             </span>
             <span className="rounded-full border border-line bg-card px-3.5 py-1.5 text-ink-soft">
-              {lesson.quiz.length} أسئلة في الاختبار
+              {quizLabel(lesson.quiz.length)}
             </span>
             {interactive && <LessonPoints slug={lessonSlug} />}
           </div>
