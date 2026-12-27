@@ -3,6 +3,7 @@ import Link from "next/link";
 import { exams } from "@/data/exams";
 import { getChapter } from "@/data/curriculum";
 import { ExamRunner } from "@/components/exam-runner";
+import { questionsLabel } from "@/lib/arabic";
 
 export async function generateMetadata({
   params,
@@ -41,7 +42,7 @@ export default async function ExamPage({ params }: { params: Promise<{ chapter: 
 
           <div className="mt-5 flex flex-wrap items-center gap-2.5 text-[13px]">
             <span className="rounded-full border border-line bg-card px-3.5 py-1.5 text-ink-soft">
-              {questions.length} {questions.length >= 3 && questions.length <= 10 ? "أسئلة" : "سؤالًا"}
+              {questionsLabel(questions.length)}
             </span>
             <span className="rounded-full border border-line bg-card px-3.5 py-1.5 text-ink-soft">
               الفصل {chapter?.number} كله
