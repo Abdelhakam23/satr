@@ -1021,6 +1021,215 @@ function Responsive() {
   );
 }
 
+function MediaTypes() {
+  const items = [
+    { title: ["التلفزيون"], lines: ["فيديو وصوت"], dir: "اتجاه واحد" },
+    { title: ["الراديو"], lines: ["صوت"], dir: "اتجاه واحد" },
+    { title: ["الصحيفة"], lines: ["نص وصور"], dir: "اتجاه واحد" },
+    { title: ["الموقع"], lines: ["نص وصور", "فيديو وصوت"], dir: "اتجاهين" },
+    { title: ["التواصل", "الاجتماعي"], lines: ["نص وصور", "فيديو"], dir: "اتجاهين" },
+  ];
+  return (
+    <svg viewBox="0 0 640 260" role="img" aria-label="خصائص خمس وسائط مختلفة">
+      {items.map((item, index) => {
+        const x = 504 - index * 120;
+        return (
+          <g key={x} className="dg-el">
+            <rect x={x} y="56" width="112" height="126" rx="14" fill="none" stroke={green} strokeWidth="1.4" />
+            <Label x={x + 56} y={82} lines={item.title} fill={green} size={12} />
+            <Label x={x + 56} y={118} lines={item.lines} fill={soft} size={11} />
+            <Label x={x + 56} y={166} lines={[item.dir]} fill={gold} size={10} />
+          </g>
+        );
+      })}
+      <Label x={320} y={226} lines={["كل وسيلة بتجيد حاجة، ومفيش واحدة بتجيد كل حاجة"]} fill={soft} size={12} />
+    </svg>
+  );
+}
+
+function MediaChoice() {
+  const rows = [
+    { y: 64, purpose: "إعلام عدد كبير في وقت واحد", medium: "التلفزيون والسوشيال" },
+    { y: 126, purpose: "معلومات تفصيلية", medium: "الموقع الإلكتروني" },
+    { y: 188, purpose: "رسالة لناس محددين", medium: "البريد الإلكتروني" },
+  ];
+  return (
+    <svg viewBox="0 0 640 280" role="img" aria-label="الغرض بيحدد الوسيلة">
+      <Label x={488} y={30} lines={["الغرض"]} fill={soft} size={12} />
+      <Label x={154} y={30} lines={["الوسيلة"]} fill={soft} size={12} />
+      {rows.map((row) => (
+        <g key={row.y} className="dg-el">
+          <rect x="356" y={row.y} width="264" height="44" rx="12" fill="none" stroke={neutral} strokeWidth="1.3" />
+          <Label x={488} y={row.y + 28} lines={[row.purpose]} fill={soft} size={12} />
+          <rect x="24" y={row.y} width="264" height="44" rx="12" fill="none" stroke={green} strokeWidth="1.4" />
+          <Label x={156} y={row.y + 28} lines={[row.medium]} fill={green} size={12} />
+          <path d={`M350 ${row.y + 22} H 296`} fill="none" stroke={gold} strokeWidth="1.5" />
+          <path d={`M304 ${row.y + 16} L 292 ${row.y + 22} L 304 ${row.y + 28} Z`} fill={gold} />
+        </g>
+      ))}
+      <Label x={320} y={262} lines={["الغرض والجمهور بيحددوا الوسيلة، مش العكس"]} fill={soft} size={12} />
+    </svg>
+  );
+}
+
+function Wireframe() {
+  return (
+    <svg viewBox="0 0 640 300" role="img" aria-label="مخطط هيكلي لصفحة: مكان العناصر قبل الألوان">
+      <g className="dg-el">
+        <rect x="40" y="30" width="560" height="240" rx="16" fill="none" stroke={neutral} strokeWidth="1.3" strokeDasharray="7 6" />
+      </g>
+      <g className="dg-el">
+        <rect x="60" y="48" width="520" height="40" rx="9" fill="none" stroke={green} strokeWidth="1.4" />
+        <Label x={320} y={73} lines={["أعلى الصفحة: الاسم والشعار"]} fill={green} size={12} />
+      </g>
+      <g className="dg-el">
+        <rect x="60" y="98" width="520" height="34" rx="9" fill="none" stroke={neutral} strokeWidth="1.3" />
+        <Label x={320} y={120} lines={["شريط التنقل"]} fill={soft} size={12} />
+      </g>
+      <g className="dg-el">
+        <rect x="336" y="142" width="244" height="112" rx="10" fill="none" stroke={green} strokeWidth="1.4" />
+        <Label x={458} y={190} lines={["المحتوى الرئيس"]} fill={green} size={13} />
+        <Label x={458} y={214} lines={["الأكبر والأول في الترتيب"]} fill={soft} size={11} />
+      </g>
+      <g className="dg-el">
+        <rect x="60" y="142" width="260" height="112" rx="10" fill="none" stroke={soft} strokeWidth="1.3" />
+        <Label x={190} y={190} lines={["محتوى مساعد"]} fill={soft} size={13} />
+        <Label x={190} y={214} lines={["على الجنب"]} fill={soft} size={11} />
+      </g>
+      <Label x={320} y={288} lines={["مكان كل حاجة وأولويته، قبل أي لون"]} fill={soft} size={12} />
+    </svg>
+  );
+}
+
+function Crap() {
+  const tiles = [
+    { title: "التباين", line: "بيبرز المهم" },
+    { title: "التكرار", line: "بيوحّد الشكل" },
+    { title: "المحاذاة", line: "بينظّم العناصر" },
+    { title: "التقارب", line: "بيجمّع المرتبط" },
+  ];
+  return (
+    <svg viewBox="0 0 640 260" role="img" aria-label="مبادئ التصميم الأربعة: التباين والتكرار والمحاذاة والتقارب">
+      {tiles.map((tile, index) => {
+        const x = 424 - index * 152;
+        return (
+          <g key={tile.title} className="dg-el">
+            <rect x={x} y="70" width="136" height="104" rx="14" fill="none" stroke={green} strokeWidth="1.4" />
+            <Label x={x + 68} y={110} lines={[tile.title]} fill={green} size={14} />
+            <Label x={x + 68} y={142} lines={[tile.line]} fill={soft} size={12} />
+          </g>
+        );
+      })}
+      <Label x={320} y={214} lines={["أربع قواعد بصرية، وكل واحدة بتحل مشكلة شكل مختلفة"]} fill={soft} size={12} />
+    </svg>
+  );
+}
+
+function QualQuant() {
+  return (
+    <svg viewBox="0 0 640 290" role="img" aria-label="التقييم الكمي والتقييم النوعي">
+      <g className="dg-el">
+        <rect x="332" y="46" width="284" height="180" rx="16" fill="none" stroke={green} strokeWidth="1.5" />
+        <Label x={474} y={78} lines={["التقييم الكمي"]} fill={green} size={15} />
+        <Label x={474} y={104} lines={["كام؟"]} fill={gold} size={13} />
+        <Label x={474} y={140} lines={["تحليلات الويب", "اختبار A/B"]} fill={soft} size={12} />
+        <Label x={474} y={196} lines={["بيوصف اللي بيحصل"]} fill={soft} size={11} />
+      </g>
+      <g className="dg-el">
+        <rect x="24" y="46" width="284" height="180" rx="16" fill="none" stroke={green} strokeWidth="1.5" />
+        <Label x={166} y={78} lines={["التقييم النوعي"]} fill={green} size={15} />
+        <Label x={166} y={104} lines={["ليه؟"]} fill={gold} size={13} />
+        <Label x={166} y={140} lines={["اختبار قابلية الاستخدام", "المقابلات، التقييم الإرشادي"]} fill={soft} size={12} />
+        <Label x={166} y={196} lines={["بيفهم التجربة والسبب"]} fill={soft} size={11} />
+      </g>
+      <Label x={320} y={266} lines={["الاتنين مع بعض بيدوا صورة أوضح من أي واحد لوحده"]} fill={soft} size={12} />
+    </svg>
+  );
+}
+
+function Metrics() {
+  const tiles = [
+    { title: "PV", line: ["مرات مشاهدة", "الصفحة"] },
+    { title: "معدل الارتداد", line: ["نسبة اللي مشيوا", "من غير تفاعل"] },
+    { title: "CVR", line: ["نسبة اللي", "حققوا الهدف"] },
+  ];
+  return (
+    <svg viewBox="0 0 640 250" role="img" aria-label="مؤشرات تحليلات الويب: PV ومعدل الارتداد ومعدل التحويل">
+      {tiles.map((tile, index) => {
+        const x = 424 - index * 152;
+        return (
+          <g key={tile.title} className="dg-el">
+            <rect x={x} y="60" width="136" height="104" rx="14" fill="none" stroke={green} strokeWidth="1.4" />
+            <Label x={x + 68} y={100} lines={[tile.title]} fill={green} size={13} />
+            <Label x={x + 68} y={132} lines={tile.line} fill={soft} size={11} />
+          </g>
+        );
+      })}
+      <Label x={320} y={204} lines={["الأرقام بتقول إيه اللي بيحصل، مش ليه"]} fill={soft} size={12} />
+    </svg>
+  );
+}
+
+function Pdca() {
+  const steps = [
+    { title: "خطط", sub: "هدف وخطة" },
+    { title: "نفذ", sub: "تغيير واحد" },
+    { title: "تحقق", sub: "قيس النتيجة" },
+    { title: "تصرف", sub: "اعتمد أو عدّل" },
+  ];
+  return (
+    <svg viewBox="0 0 640 260" role="img" aria-label="دورة PDCA: خطط ونفذ وتحقق وتصرف">
+      {steps.map((step, index) => {
+        const x = 480 - index * 150;
+        return (
+          <g key={step.title} className="dg-el">
+            <rect x={x} y="60" width="130" height="96" rx="14" fill="none" stroke={green} strokeWidth="1.4" />
+            <Label x={x + 65} y={96} lines={[step.title]} fill={green} size={14} />
+            <Label x={x + 65} y={124} lines={[step.sub]} fill={soft} size={11} />
+          </g>
+        );
+      })}
+      {[1, 2, 3].map((index) => {
+        const x = 480 - index * 150 + 134;
+        return (
+          <g key={index} className="dg-el">
+            <path d={`M${x + 8} 108 H ${x + 2}`} fill="none" stroke={gold} strokeWidth="1.5" />
+            <path d={`M${x + 8} 102 L ${x - 4} 108 L ${x + 8} 114 Z`} fill={gold} />
+          </g>
+        );
+      })}
+      <g className="dg-el">
+        <path d="M480 172 V 200 H 30 V 172" fill="none" stroke={soft} strokeWidth="1.4" strokeDasharray="6 5" />
+        <path d="M24 180 L 30 168 L 36 180 Z" fill={soft} />
+      </g>
+      <Label x={320} y={228} lines={["بعد التصرف بتبدأ حلقة جديدة"]} fill={soft} size={12} />
+    </svg>
+  );
+}
+
+function DesignThinking() {
+  const steps = ["التعاطف", "التعريف", "الأفكار", "نموذج أولي", "الاختبار"];
+  return (
+    <svg viewBox="0 0 640 240" role="img" aria-label="خطوات التفكير التصميمي الخمس">
+      {steps.map((step, index) => {
+        const x = 500 - index * 118;
+        return (
+          <g key={step} className="dg-el">
+            <rect x={x} y="64" width="104" height="76" rx="12" fill="none" stroke={green} strokeWidth="1.4" />
+            <Label x={x + 52} y={100} lines={[step]} fill={green} size={12} />
+            <Label x={x + 52} y={124} lines={[`${index + 1}`]} fill={gold} size={11} />
+          </g>
+        );
+      })}
+      <g className="dg-el">
+        <path d="M552 156 V 186 H 24 V 156" fill="none" stroke={soft} strokeWidth="1.4" strokeDasharray="6 5" />
+        <path d="M18 164 L 24 152 L 30 164 Z" fill={soft} />
+      </g>
+      <Label x={320} y={214} lines={["لو الاختبار كشف حاجة، ترجع للتعاطف تاني"]} fill={soft} size={12} />
+    </svg>
+  );
+}
+
 const diagrams: Record<string, { render: () => React.ReactElement; caption: string }> = {
   timeline: { render: () => <Timeline />, caption: "خمس مراحل، كل واحدة جابت جهاز جديد غيّر حياة الناس." },
   moore: { render: () => <Moore />, caption: "عدد الترانزستورات في الشريحة بيتضاعف تقريبًا كل سنتين." },
@@ -1053,6 +1262,14 @@ const diagrams: Record<string, { render: () => React.ReactElement; caption: stri
   httpCycle: { render: () => <HttpCycle />, caption: "دورة واحدة: طلب من العميل، واستجابة من الخادم." },
   techRoles: { render: () => <TechRoles />, caption: "تلات تقنيات على صفحة واحدة: بنية، ومظهر، وسلوك." },
   responsive: { render: () => <Responsive />, caption: "نفس المحتوى بيتظبط على الكمبيوتر والتابلت والموبايل." },
+  mediaTypes: { render: () => <MediaTypes />, caption: "خمس وسائط، وكل واحدة بتنقل نوع محتوى مختلف." },
+  mediaChoice: { render: () => <MediaChoice />, caption: "الغرض بيحدد الوسيلة: انتشار، ولا تفاصيل، ولا رسالة لفرد." },
+  wireframe: { render: () => <Wireframe />, caption: "المخطط الهيكلي: مكان كل عنصر وأولويته قبل أي لون أو خط." },
+  crap: { render: () => <Crap />, caption: "مبادئ التصميم الأربعة: تباين، وتكرار، ومحاذاة، وتقارب." },
+  qualquant: { render: () => <QualQuant />, caption: "الكمي بيقيس كام، والنوعي بيفهم ليه." },
+  metrics: { render: () => <Metrics />, caption: "تلات مؤشرات في تحليلات الويب، وكل واحد بيقول حاجة مختلفة." },
+  pdca: { render: () => <Pdca />, caption: "أربع خطوات بتتكرر: خطط، نفذ، تحقق، تصرف." },
+  designthinking: { render: () => <DesignThinking />, caption: "خمس خطوات من المستخدم، وبترجع لورا لو الاختبار كشف حاجة." },
 };
 
 export function Diagram({ name }: { name: string }) {
