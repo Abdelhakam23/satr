@@ -9,6 +9,10 @@ import { lesson23 } from "./lesson-2-3";
 import { lesson31 } from "./lesson-3-1";
 import { lesson32 } from "./lesson-3-2";
 import { lesson33 } from "./lesson-3-3";
+import { lesson41 } from "./lesson-4-1";
+import { lesson42 } from "./lesson-4-2";
+import { lesson43 } from "./lesson-4-3";
+import { lesson44 } from "./lesson-4-4";
 
 export const lessons: Record<string, Lesson> = {
   "1-1": lesson11,
@@ -21,4 +25,8 @@ export const lessons: Record<string, Lesson> = {
   "3-1": lesson31,
   "3-2": lesson32,
   "3-3": lesson33,
+  "4-1": lesson41,
+  "4-2": lesson42,
+  "4-3": lesson43,
+  "4-4": lesson44,
 };
