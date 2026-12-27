@@ -117,27 +117,46 @@ export function Blocks({ blocks, slug }: { blocks: Block[]; slug: string }) {
 
         if (block.kind === "table") {
           return (
-            <div key={index} className="-mx-1 overflow-x-auto px-1 pb-1">
-              <table className="book-table min-w-[640px]">
-                <thead>
-                  <tr>
-                    {block.head.map((cell) => (
-                      <th key={cell}>{cell}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {block.rows.map((row, rowIndex) => (
-                    <tr key={rowIndex}>
-                      {row.map((cell, cellIndex) => (
-                        <td key={cellIndex} className={cellIndex === 0 ? "font-medium text-green" : ""}>
-                          {cell}
-                        </td>
+            <div key={index}>
+              <div className="hidden md:block -mx-1 overflow-x-auto px-1 pb-1">
+                <table className="book-table min-w-[640px]">
+                  <thead>
+                    <tr>
+                      {block.head.map((cell) => (
+                        <th key={cell}>{cell}</th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {block.rows.map((row, rowIndex) => (
+                      <tr key={rowIndex}>
+                        {row.map((cell, cellIndex) => (
+                          <td key={cellIndex} className={cellIndex === 0 ? "font-medium text-green" : ""}>
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="grid gap-3 md:hidden">
+                {block.rows.map((row, rowIndex) => (
+                  <div key={rowIndex} className="rounded-[18px] border border-line bg-card px-4 py-3.5">
+                    <p className="font-display text-[15.5px] leading-snug text-green">{row[0]}</p>
+                    {block.head.slice(1).map((head, headIndex) => {
+                      const cell = row[headIndex + 1];
+                      if (!cell) return null;
+                      return (
+                        <div key={head} className="mt-2.5">
+                          <p className="text-[11.5px] text-gold">{head}</p>
+                          <p className="mt-1 text-[14px] leading-[1.85] text-ink-soft">{cell}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
             </div>
           );
         }
