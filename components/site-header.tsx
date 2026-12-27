@@ -33,7 +33,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2.5">
           <ThemeToggle />
           <Link href="/chapter/1/lesson/1-1" className="btn btn-primary hidden px-5 py-2.5 text-[14px] md:inline-flex">
-            ابدأ الدرس ١-١
+            ابدأ الدرس ١‎-‎١
           </Link>
         </div>
 
@@ -85,7 +85,7 @@ export function SiteHeader() {
             onClick={() => setOpen(false)}
             className="btn btn-primary mt-2 px-5 py-3 text-[15px]"
           >
-            ابدأ الدرس ١-١
+            ابدأ الدرس ١‎-‎١
           </Link>
         </nav>
       </div>
