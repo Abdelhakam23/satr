@@ -2,17 +2,19 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./theme-toggle";
 
 const links = [
-  { href: "/#chapters", label: "الفصول" },
+  { href: "/#chapters", label: "الفصول", activeOn: "/chapter" },
   { href: "/#how", label: "طريقة الشرح" },
-  { href: "/chapter/1", label: "الفصل الأول" },
-  { href: "/chapter/2", label: "الفصل الثاني" },
 ];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname() || "";
+  const isActive = (link: { activeOn?: string }) =>
+    Boolean(link.activeOn && pathname.startsWith(link.activeOn));
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-md">
@@ -24,8 +26,18 @@ export function SiteHeader() {
 
         <nav className="hidden items-center gap-8 text-[15px] text-ink-soft md:flex">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="transition-colors hover:text-green">
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={isActive(link) ? "page" : undefined}
+              className={`relative transition-colors hover:text-green ${
+                isActive(link) ? "text-green" : ""
+              }`}
+            >
               {link.label}
+              {isActive(link) ? (
+                <span className="absolute -bottom-[6px] right-0 h-[2px] w-full rounded-full bg-gold" />
+              ) : null}
             </Link>
           ))}
         </nav>
@@ -75,9 +87,13 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="rounded-xl px-2 py-2.5 text-[15.5px] text-ink-soft transition-colors hover:bg-paper-2/60 hover:text-green"
+              aria-current={isActive(link) ? "page" : undefined}
+              className={`flex items-center justify-between rounded-xl px-2 py-2.5 text-[15.5px] transition-colors hover:bg-paper-2/60 hover:text-green ${
+                isActive(link) ? "text-green" : "text-ink-soft"
+              }`}
             >
               {link.label}
+              {isActive(link) ? <span className="h-1.5 w-1.5 rounded-full bg-gold" /> : null}
             </Link>
           ))}
           <Link
