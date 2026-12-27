@@ -1,4 +1,5 @@
 import type { Lesson } from "./types";
+import { num } from "@/lib/arabic";
 import { lesson11 } from "./lesson-1-1";
 import { lesson12 } from "./lesson-1-2";
 import { lesson13 } from "./lesson-1-3";
@@ -14,7 +15,7 @@ import { lesson42 } from "./lesson-4-2";
 import { lesson43 } from "./lesson-4-3";
 import { lesson44 } from "./lesson-4-4";
 
-export const lessons: Record<string, Lesson> = {
+const raw: Record<string, Lesson> = {
   "1-1": lesson11,
   "1-2": lesson12,
   "1-3": lesson13,
@@ -30,3 +31,7 @@ export const lessons: Record<string, Lesson> = {
   "4-3": lesson43,
   "4-4": lesson44,
 };
+
+export const lessons: Record<string, Lesson> = Object.fromEntries(
+  Object.entries(raw).map(([slug, lesson]) => [slug, { ...lesson, number: num(lesson.number) }]),
+);
