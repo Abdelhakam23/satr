@@ -1,15 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { addPoints, praiseFor } from "@/lib/progress";
 
 type Props = {
+  slug: string;
   prompt: string;
   options: string[];
   correct: number;
   reason: string;
 };
 
-export function InlineCheck({ prompt, options, correct, reason }: Props) {
+export function InlineCheck({ slug, prompt, options, correct, reason }: Props) {
+  const awarded = useRef(false);
   const [picked, setPicked] = useState<number | null>(null);
   const answered = picked !== null;
   const isRight = picked === correct;
@@ -34,7 +37,13 @@ export function InlineCheck({ prompt, options, correct, reason }: Props) {
               key={option}
               type="button"
               disabled={answered}
-              onClick={() => setPicked(index)}
+              onClick={() => {
+                setPicked(index);
+                if (index === correct && !awarded.current) {
+                  awarded.current = true;
+                  addPoints(slug, 10);
+                }
+              }}
               className={`rounded-full border px-5 py-2.5 text-[14.5px] transition-all duration-200 ${
                 showRight
                   ? "border-green state-ok"
@@ -54,7 +63,7 @@ export function InlineCheck({ prompt, options, correct, reason }: Props) {
       {answered && (
         <div className="mt-4 rounded-2xl border border-line bg-paper-2/50 px-4 py-3.5">
           <p className={`text-[13.5px] font-medium ${isRight ? "text-ok" : "text-bad"}`}>
-            {isRight ? "صح عليك" : "لأ، مش كده"}
+            {isRight ? praiseFor(prompt) : "لسه مش هي"}
           </p>
           <p className="mt-1.5 text-[15px] leading-[1.9] text-ink-soft">{reason}</p>
           <button
