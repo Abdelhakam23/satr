@@ -10,9 +10,15 @@ export function LessonProgress({ slug, items }: { slug: string; items: Item[] })
   const [points, setPoints] = useState(0);
   const [celebrate, setCelebrate] = useState(false);
   const done = useRef(false);
+  const maxPct = useRef(0);
 
   useEffect(() => {
     setPoints(readPoints(slug));
+    const saved = readLessonState(slug);
+    if (saved) {
+      maxPct.current = saved.pct;
+      setPct(saved.pct);
+    }
     const onPoints = (event: Event) => {
       const detail = (event as CustomEvent<{ slug: string; total: number }>).detail;
       if (detail?.slug === slug) setPoints(detail.total);
@@ -39,8 +45,11 @@ export function LessonProgress({ slug, items }: { slug: string; items: Item[] })
         }
       });
       const next = Math.round((reached / Math.max(items.length, 1)) * 100);
-      setPct((current) => (next > current ? next : current));
-      if (lastId) writeLessonState(slug, { pct: next, lastId, lastTitle, at: Date.now() });
+      if (next > maxPct.current) {
+        maxPct.current = next;
+        setPct(next);
+        if (lastId) writeLessonState(slug, { pct: next, lastId, lastTitle, at: Date.now() });
+      }
       if (next >= 100 && !done.current) {
         done.current = true;
         setCelebrate(true);
