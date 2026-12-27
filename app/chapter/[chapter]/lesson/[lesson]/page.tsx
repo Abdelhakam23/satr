@@ -6,6 +6,9 @@ import { Blocks } from "@/components/blocks";
 import { ExerciseCard } from "@/components/exercise-card";
 import { Reveal } from "@/components/reveal";
 import { LessonIndex } from "@/components/lesson-index";
+import { LessonTabBar } from "@/components/lesson-tabs";
+import { ChapterLessons } from "@/components/chapter-lessons";
+import { assessments } from "@/data/assessments";
 import { LessonPoints, LessonProgress, LessonResume } from "@/components/lesson-progress";
 import { minutesLabel, quizLabel, termsLabel } from "@/lib/arabic";
 
@@ -31,6 +34,11 @@ export default async function LessonPage({
   const { chapter: chapterSlug, lesson: lessonSlug } = await params;
   const chapter = getChapter(chapterSlug);
   const lesson = lessons[lessonSlug];
+  const hasAssessments = Boolean(assessments[lessonSlug]);
+  const assessmentCount = assessments[lessonSlug]
+    ? assessments[lessonSlug].periods.flatMap((period) => period.groups.flatMap((group) => group.questions))
+        .length
+    : 0;
   const index = [
     ...lesson.sections.map((section) => ({ id: section.id, title: section.title })),
     { id: "terms", title: "مصطلحات الدرس" },
@@ -49,24 +57,34 @@ export default async function LessonPage({
   return (
     <>
       {interactive && <LessonProgress slug={lessonSlug} items={index} />}
+      <div className="container-page pt-6">
+        <nav className="flex flex-wrap items-center gap-2 text-[13px] text-ink-soft">
+          <Link href="/" className="transition hover:text-green">
+            الرئيسية
+          </Link>
+          <span className="text-line">/</span>
+          <Link href={`/chapter/${chapterSlug}`} className="transition hover:text-green">
+            الفصل {chapter?.number}
+          </Link>
+          <span className="text-line">/</span>
+          <span>الدرس {lesson.number}</span>
+        </nav>
+      </div>
+
+      <LessonTabBar
+        chapter={chapterSlug}
+        lesson={lessonSlug}
+        active="lesson"
+        hasAssessments={hasAssessments}
+        assessmentsCount={assessmentCount}
+      />
+
       <section className="relative overflow-hidden border-b border-line">
         <div className="paper-grid pointer-events-none absolute inset-0 opacity-50" />
         <div className="glow pointer-events-none absolute -top-52 left-[-6%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgba(13,58,44,0.12),transparent_68%)]" />
 
         <div className="container-page relative py-12 md:py-14">
-          <nav className="flex flex-wrap items-center gap-2 text-[13px] text-ink-soft">
-            <Link href="/" className="transition hover:text-green">
-              الرئيسية
-            </Link>
-            <span className="text-line">/</span>
-            <Link href={`/chapter/${chapterSlug}`} className="transition hover:text-green">
-              الفصل {chapter?.number}
-            </Link>
-            <span className="text-line">/</span>
-            <span>الدرس {lesson.number}</span>
-          </nav>
-
-          <p className="mt-8 eyebrow">
+          <p className="eyebrow">
             الدرس {lesson.number} · {chapter?.title}
           </p>
           <h1 className="mt-3 max-w-[26ch] text-[33px] leading-[1.22] md:text-[44px]">{lesson.title}</h1>
@@ -107,6 +125,10 @@ export default async function LessonPage({
             </summary>
             <div className="mt-3 border-t border-line/70 pt-3">
               <LessonIndex items={index} />
+            </div>
+            <div className="mt-4 border-t border-line/70 pt-3">
+              <p className="mb-2 text-[12px] text-gold">دروس الفصل {chapter?.number}</p>
+              <ChapterLessons chapter={chapterSlug} lessons={siblings} current={lessonSlug} />
             </div>
           </details>
 
@@ -282,6 +304,36 @@ export default async function LessonPage({
               <LessonIndex items={index} />
             </div>
           </nav>
+
+          <nav className="mt-4 rounded-[24px] border border-line bg-card p-5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[12px] text-gold">دروس الفصل {chapter?.number}</p>
+              <Link href={`/chapter/${chapterSlug}`} className="text-[11.5px] text-ink-soft transition hover:text-green">
+                الفصل
+              </Link>
+            </div>
+            <div className="mt-3">
+              <ChapterLessons chapter={chapterSlug} lessons={siblings} current={lessonSlug} />
+            </div>
+          </nav>
+
+          {hasAssessments && (
+            <div className="mt-4 rounded-[24px] border border-gold/35 bg-gold/[0.06] p-5">
+              <p className="text-[12px] text-gold">تقييمات الوزارة</p>
+              <p className="mt-2 font-display text-[19px] leading-snug">
+                {assessmentCount} سؤال من كتاب الأداءات
+              </p>
+              <p className="mt-1.5 text-[13px] leading-[1.8] text-ink-soft">
+                أسئلة الكتاب زي ما هي، وإجابتها مخفية لحد ما تدوس.
+              </p>
+              <Link
+                href={`/chapter/${chapterSlug}/lesson/${lesson.slug}/assessments/`}
+                className="btn btn-primary mt-4 w-full px-4 py-2.5 text-[14px]"
+              >
+                افتح التقييمات
+              </Link>
+            </div>
+          )}
 
           <div className="mt-4 panel rounded-[24px] p-5">
             <p className="text-[12px] text-panel-ink/60">اختبر نفسك</p>
