@@ -5,26 +5,38 @@ import { addPoints, readLessonState, readPoints, writeLessonState } from "@/lib/
 
 type Item = { id: string; title: string };
 
-export function LessonProgress({ slug, items }: { slug: string; items: Item[] }) {
-  const [pct, setPct] = useState(0);
+export function LessonPoints({ slug }: { slug: string }) {
   const [points, setPoints] = useState(0);
-  const [celebrate, setCelebrate] = useState(false);
-  const done = useRef(false);
-  const maxPct = useRef(0);
 
   useEffect(() => {
     setPoints(readPoints(slug));
-    const saved = readLessonState(slug);
-    if (saved) {
-      maxPct.current = saved.pct;
-      setPct(saved.pct);
-    }
     const onPoints = (event: Event) => {
       const detail = (event as CustomEvent<{ slug: string; total: number }>).detail;
       if (detail?.slug === slug) setPoints(detail.total);
     };
     window.addEventListener("satr:points", onPoints);
     return () => window.removeEventListener("satr:points", onPoints);
+  }, [slug]);
+
+  return (
+    <span className="rounded-full border border-gold/40 bg-gold/[0.08] px-3.5 py-1.5 text-[13px] text-ink">
+      نقطتك <span className="font-display text-[14px] text-gold">{points}</span>
+    </span>
+  );
+}
+
+export function LessonProgress({ slug, items }: { slug: string; items: Item[] }) {
+  const [pct, setPct] = useState(0);
+  const [celebrate, setCelebrate] = useState(false);
+  const done = useRef(false);
+  const maxPct = useRef(0);
+
+  useEffect(() => {
+    const saved = readLessonState(slug);
+    if (saved) {
+      maxPct.current = saved.pct;
+      setPct(saved.pct);
+    }
   }, [slug]);
 
   useEffect(() => {
@@ -75,12 +87,6 @@ export function LessonProgress({ slug, items }: { slug: string; items: Item[] })
           style={{ width: `${pct}%` }}
         />
       </div>
-
-      {points > 0 && (
-        <div className="fixed bottom-4 left-4 z-30 rounded-full border border-line bg-card/95 px-3.5 py-1.5 text-[12px] text-ink-soft shadow-sm backdrop-blur">
-          نقطتك <span className="font-display text-[13px] text-gold">{points}</span>
-        </div>
-      )}
 
       {celebrate && (
         <div className="star-field pointer-events-none fixed inset-0 z-40 flex items-center justify-center">
