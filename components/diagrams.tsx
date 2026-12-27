@@ -840,6 +840,68 @@ function RiskMatrix() {
   );
 }
 
+function WebLayers() {
+  const bands = [
+    { y: 26, title: "الواجهة الأمامية", sub: "بتعرض وبتجمع — في المتصفح" },
+    { y: 110, title: "الواجهة الخلفية", sub: "بتقرر وبتعالج — على الخادم" },
+    { y: 194, title: "قاعدة البيانات", sub: "بتخزن وبتسترجع" },
+  ];
+  return (
+    <svg viewBox="0 0 640 300" role="img" aria-label="طبقات تطبيق الويب الثلاث">
+      <g className="dg-el">
+        <rect x="14" y="42" width="82" height="52" rx="12" fill="none" stroke={neutral} strokeWidth="1.4" />
+        <Label x={55} y={72} lines={["المستخدم"]} fill={soft} size={13} />
+        <path d="M100 68 H 118" fill="none" stroke={soft} strokeWidth="1.4" />
+        <path d="M112 62 L 122 68 L 112 74 Z" fill={soft} />
+      </g>
+      {bands.map((band) => (
+        <g key={band.title} className="dg-el">
+          <rect x="128" y={band.y} width="480" height="64" rx="16" fill="none" stroke={green} strokeWidth="1.6" />
+          <Label x={588} y={band.y + 28} lines={[band.title]} fill={green} size={15} anchor="end" />
+          <Label x={588} y={band.y + 50} lines={[band.sub]} fill={soft} size={12} anchor="end" />
+        </g>
+      ))}
+      <g className="dg-el">
+        <path d="M368 94 V 106" fill="none" stroke={gold} strokeWidth="1.5" />
+        <path d="M362 100 L 368 110 L 374 100 Z" fill={gold} />
+        <path d="M368 178 V 190" fill="none" stroke={gold} strokeWidth="1.5" />
+        <path d="M362 184 L 368 194 L 374 184 Z" fill={gold} />
+      </g>
+      <Label x={320} y={286} lines={["كل طبقة ليها شغل واحد واضح"]} fill={soft} size={12} />
+    </svg>
+  );
+}
+
+function WebFlow() {
+  const boxes = [
+    { x: 500, lines: ["المستخدم"] },
+    { x: 352, lines: ["الواجهة", "الأمامية"] },
+    { x: 204, lines: ["الواجهة", "الخلفية"] },
+    { x: 56, lines: ["قاعدة", "البيانات"] },
+  ];
+  return (
+    <svg viewBox="0 0 640 300" role="img" aria-label="مسار الطلب بين طبقات تطبيق الويب">
+      {boxes.map((box) => (
+        <g key={box.x} className="dg-el">
+          <rect x={box.x} y={70} width={120} height={64} rx={14} fill="none" stroke={green} strokeWidth="1.5" />
+          <Label x={box.x + 60} y={box.lines.length > 1 ? 98 : 108} lines={box.lines} fill={green} size={13} />
+        </g>
+      ))}
+      {[486, 338, 190].map((x, index) => (
+        <g key={x} className="dg-el">
+          <path d={`M${x + 12} 96 H ${x - 8}`} fill="none" stroke={gold} strokeWidth="1.6" />
+          <path d={`M${x - 2} 90 L ${x - 14} 96 L ${x - 2} 102 Z`} fill={gold} />
+          <Label x={x + 2} y={82} lines={[`${index + 1}`]} fill={soft} size={11} />
+        </g>
+      ))}
+      <g className="dg-el">
+        <path d="M116 134 V 196 H 560 V 142" fill="none" stroke={soft} strokeWidth="1.5" strokeDasharray="6 5" />
+        <path d="M554 150 L 560 138 L 566 150 Z" fill={soft} />
+      </g>
+    </svg>
+  );
+}
+
 const diagrams: Record<string, { render: () => React.ReactElement; caption: string }> = {
   timeline: { render: () => <Timeline />, caption: "خمس مراحل، كل واحدة جابت جهاز جديد غيّر حياة الناس." },
   moore: { render: () => <Moore />, caption: "عدد الترانزستورات في الشريحة بيتضاعف تقريبًا كل سنتين." },
@@ -866,6 +928,8 @@ const diagrams: Record<string, { render: () => React.ReactElement; caption: stri
   zerotrust: { render: () => <ZeroTrust />, caption: "المحيط بيثق في المكان، وانعدام الثقة بيتحقق من كل طلب." },
   incidentflow: { render: () => <IncidentFlow />, caption: "ست مراحل بالترتيب، والاحتواء قبل إزالة التهديد: وقف الانتشار الأول." },
   riskmatrix: { render: () => <RiskMatrix />, caption: "الاحتمالية على المحور الأفقي، والتأثير على الرأسي: أعلى خلية هي أعلى أولوية." },
+  weblayers: { render: () => <WebLayers />, caption: "ثلاث طبقات فوق بعض: عرض في المتصفح، ومعالجة على الخادم، وتخزين في البيانات." },
+  webflow: { render: () => <WebFlow />, caption: "الطلب بيمشي من المستخدم للبيانات، والنتيجة بترجع في نفس الطريق." },
 };
 
 export function Diagram({ name }: { name: string }) {
