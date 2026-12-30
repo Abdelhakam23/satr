@@ -45,10 +45,6 @@ export default async function LessonPage({
     { id: "exercises", title: "تمارين الدرس" },
   ];
 
-  const interactive = lesson.sections.some((section) =>
-    section.blocks.some((block) => block.kind === "challenge"),
-  );
-
   const siblings = chapter?.lessons ?? [];
   const position = siblings.findIndex((item) => item.slug === lessonSlug);
   const prev = position > 0 ? siblings[position - 1] : null;
@@ -56,7 +52,7 @@ export default async function LessonPage({
 
   return (
     <>
-      {interactive && <LessonProgress slug={lessonSlug} items={index} />}
+      <LessonProgress slug={lessonSlug} items={index} />
       <div className="container-page pt-6">
         <nav className="flex flex-wrap items-center gap-2 text-[13px] text-ink-soft">
           <Link href="/" className="transition hover:text-green">
@@ -100,7 +96,7 @@ export default async function LessonPage({
             <span className="rounded-full border border-line bg-card px-3.5 py-1.5 text-ink-soft">
               {quizLabel(lesson.quiz.length)}
             </span>
-            {interactive && <LessonPoints slug={lessonSlug} />}
+            <LessonPoints slug={lessonSlug} />
           </div>
 
           <p className="mt-9 text-[12px] text-gold">أهداف الدرس</p>
@@ -117,7 +113,7 @@ export default async function LessonPage({
 
       <div className="container-page grid items-start gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
         <article className="lesson-body grid gap-14 lg:max-w-[720px]">
-          {interactive && <LessonResume slug={lessonSlug} items={index} />}
+          <LessonResume slug={lessonSlug} items={index} />
           <details className="rounded-[22px] border border-line bg-card px-5 py-4 lg:hidden">
             <summary className="flex cursor-pointer list-none items-center justify-between text-[14.5px] font-medium text-green">
               محتويات الدرس
